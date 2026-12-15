@@ -1,0 +1,79 @@
+/* History and lesson layout. */
+
+/* One compact GPS section at the very end of History. The content remains
+   reachable, while records, backup and storage operations are not forced open. */
+.gps-history-section{max-width:1320px;margin:18px auto 30px;color:#e7f6f9;min-width:0}
+.gps-history-disclosure{
+ border:1px solid #3b7486;border-radius:20px;
+ background:linear-gradient(145deg,#103747,#0a2738);
+ box-shadow:0 10px 25px #00111e4d;overflow:hidden;min-width:0
+}
+.gps-history-disclosure>summary{
+ display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+ padding:17px 19px;min-height:64px;list-style:none;cursor:pointer;
+ background:linear-gradient(105deg,#153e50,#0e2e40);
+ color:#edfaff;font-weight:850
+}
+.gps-history-disclosure>summary::-webkit-details-marker,
+.gps-history-tools>summary::-webkit-details-marker{display:none}
+.gps-history-disclosure>summary:focus-visible,.gps-history-tools>summary:focus-visible{
+ outline:3px solid #a4f7ed;outline-offset:-4px
+}
+.gps-history-heading{flex:1 1 190px;font-size:1.05rem;min-width:0}
+.gps-history-count{
+ padding:5px 10px;background:#0a3445;border:1px solid #518fa0;
+ color:#c3efef;border-radius:999px;font-size:.8rem;white-space:nowrap
+}
+.gps-history-chevron{
+ color:#80dedf;font-size:1.35rem;line-height:1;
+ transition:transform .17s ease;flex:0 0 auto
+}
+.gps-history-disclosure[open]>summary .gps-history-chevron{transform:rotate(180deg)}
+.gps-history-content{padding:14px 18px 18px;display:grid;gap:12px;min-width:0}
+.gps-history-content>.gps-history-privacy{margin:0;color:#a9c8d1;font-size:.8rem;line-height:1.6}
+.gps-history-content>.gps-history-integrated{margin:0;color:#bfdfe6;font-size:.83rem;line-height:1.7;overflow-wrap:anywhere}
+.gps-history-content>.gps-history-tools{min-width:0;border:1px solid #315f70;border-radius:14px;background:#0a2636}
+.gps-history-tools>summary{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:13px 15px;min-height:49px;cursor:pointer;list-style:none;
+ color:#d5eff0;font-weight:800;font-size:.87rem
+}
+.gps-history-tools>summary:after{content:"⌄";color:#8ee3e3;font-size:1.2rem;line-height:1}
+.gps-history-tools[open]>summary:after{transform:rotate(180deg)}
+.gps-history-tools>summary small{margin-left:auto;color:#99beca;font-size:.72rem;font-weight:550}
+.gps-history-tools-content{display:grid;gap:12px;padding:0 12px 13px;min-width:0}
+.gps-history-tools-content>.gps-history-backup,.gps-history-tools-content>.gps-history-capacity{
+ margin:0;border:1px solid #335c6e;border-radius:13px;background:#0e2b3d;
+ padding:14px;min-width:0;display:grid;gap:10px
+}
+.gps-history-tools-content h3{margin:0;font-size:.95rem;color:#e7f8f9}
+.gps-history-tools-content p{margin:0;color:#b9d1d9;font-size:.78rem;line-height:1.65}
+.gps-history-tools-content .gps-history-backup-actions{
+ display:flex;flex-wrap:wrap;gap:8px
+}
+.gps-history-tools-content .gps-history-backup-actions>*{
+ flex:1 1 175px;max-width:100%;min-height:44px;box-sizing:border-box
+}
+.gps-history-tools-content button,.gps-history-tools-content label{
+ cursor:pointer;border-radius:10px;padding:10px 12px;
+ border:1px solid #487c8c;background:#164153;color:#e2f8f9;font-size:.8rem;
+ font-weight:750;overflow-wrap:anywhere
+}
+.gps-history-tools-content label{display:grid;gap:8px}
+.gps-history-tools-content label input{min-width:0;width:100%;font-size:.8rem}
+.gps-history-tools-content [role="alert"],.gps-history-origin-warning{color:#ffddaa!important}
+@media (max-width:800px), print{@media(max-width:470px){
+ .gps-history-disclosure>summary{padding:15px 14px;gap:8px}
+ .gps-history-heading{flex:1 1 165px;font-size:.96rem}
+ .gps-history-content{padding:12px;gap:10px}
+ .gps-history-tools-content{padding:0 9px 10px}
+ .gps-history-tools>summary{padding:12px}
+}}@media screen and (min-width:801px){@container content-pane (min-width:0px){.gps-history-disclosure>summary{padding:15px 14px;gap:8px}.gps-history-heading{flex:1 1 165px;font-size:.96rem}.gps-history-content{padding:12px;gap:10px}.gps-history-tools-content{padding:0 9px 10px}.gps-history-tools>summary{padding:12px}}}
+@media(prefers-reduced-motion:reduce){
+ .gps-history-chevron{transition:none}
+}
+
+/* No redundant chapter menu, all-open switch or section-counter.
+   The user expands only the relevant chapter by its own summary. */
+
+/* A transient informational line rather than a persistent warning banner. */

@@ -1,0 +1,30 @@
+/* Shared screen layout. Settings provides the baseline:
+   help 44x44, border #579eab, background #12485b, radius 11px. */
+.home-v3 .home-head .home-heading-actions{
+ display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:nowrap
+}
+.home-v3 .home-head .home-heading-actions > .hx-help-toggle{
+ flex:0 0 44px;display:grid;place-items:center;
+ width:44px;height:44px;min-width:44px;min-height:44px;
+ padding:0;margin:0;border:1px solid #579eab;border-radius:11px;
+ background:#12485b;color:#cff8f5;font-size:20px;font-weight:850;line-height:1;
+ white-space:nowrap;cursor:pointer
+}
+.home-v3 .home-head .home-heading-actions > .hx-help-toggle[aria-expanded="true"]{
+ background:#176276;border-color:#89e8e7
+}
+.home-v3 .home-head .home-heading-actions > .hx-help-toggle:focus-visible{
+ outline:3px solid #a4f7ed;outline-offset:3px
+}
+.home-v3 .home-head .dashboard-edit-trigger{min-height:44px;padding:8px 13px}
+@media (max-width:800px), print{@media(max-width:380px){
+ .home-v3 .home-head{flex-wrap:nowrap}
+ .home-v3 .home-head h1{min-width:0}
+ .home-v3 .home-heading-actions{flex-wrap:nowrap!important;gap:6px}
+}}
+
+/* Screen title and a single interactive help affordance. */
+
+/* Layered navy course cards, coordinated with Home cards. */
+
+/* Only help stays in the Exploration header; reflection moves below content. */

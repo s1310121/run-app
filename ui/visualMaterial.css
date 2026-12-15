@@ -1,0 +1,1196 @@
+/* Visual material system — visual only; no semantic palette changes.
+   Controls may look translucent. Reading, science, warnings and editable
+   surfaces retain their original opaque backgrounds and semantic colors. */
+:root {
+ --rl-control-track:#0b2330;
+ --rl-control-choice-bg:#24566a;
+ --rl-material-radius:20px;
+ --rl-material-edge:rgba(182,224,232,.19);
+ --rl-material-rim:rgba(220,249,255,.16);
+ --rl-material-shadow:0 10px 25px rgba(0,9,16,.32),0 2px 5px rgba(0,9,16,.2);
+ --rl-material-card-shadow:0 5px 16px rgba(0,9,16,.2),inset 0 1px 0 rgba(220,249,255,.065);
+ --rl-material-track-shadow:inset 0 1px 3px rgba(0,9,16,.22);
+ --rl-material-selection-shadow:0 3px 9px rgba(0,9,16,.25),inset 0 1px 0 rgba(220,249,255,.2);
+ --rl-material-selection-glint:rgba(220,249,255,.065);
+ --rl-material-opacity:98%;
+}
+:root[data-app-theme="light"] {
+ --rl-control-track:#eff3f1;
+ --rl-control-choice-bg:#b8ded0;
+ --rl-material-edge:rgba(48,91,80,.19);
+ --rl-material-rim:rgba(255,255,255,.97);
+ --rl-material-shadow:0 10px 28px rgba(23,51,59,.14),0 2px 6px rgba(23,51,59,.08);
+ --rl-material-card-shadow:0 4px 14px rgba(23,51,59,.065),inset 0 1px 0 rgba(255,255,255,.85);
+ --rl-material-track-shadow:inset 0 1px 3px rgba(23,51,59,.09);
+ --rl-material-selection-shadow:0 3px 9px rgba(23,51,59,.12),inset 0 1px 0 rgba(255,255,255,.85);
+ --rl-material-selection-glint:rgba(255,255,255,.22);
+}
+@media screen {
+ /* Explicit, top-level surfaces only. Do not style nested article cards,
+    selected inputs, disabled controls, or data-bearing graphic elements. */
+ :root #app .home-v3 .dashboard-widget:not(.dashboard-widget--hidden) .hx-card,
+ :root #app .record-v3 .rv-panel,
+ :root #app .s2-page .s2-panel {
+  border-radius:var(--rl-material-radius);
+  box-shadow:var(--rl-material-card-shadow);
+ }
+ /* Preserve the edit grid's flat draggable card styling. */
+ :root #app .home-v3 .dashboard-custom-grid--editing .dashboard-widget-content>.hx-card {box-shadow:none;}
+ /* Desktop navigation remains docked and fully opaque. */
+ :root #app .app-shell>.sidebar .side-link.is-active {
+  box-shadow:inset 3px 0 var(--rl-theme-selected-border),var(--rl-material-selection-shadow)!important;
+  border-radius:14px;
+ }
+}
+@media screen and (max-width:800px) {
+ :root #app :is(.app-shell,.app-shell:has(#activity-result))>.mobile-nav[data-slide-navigation]:not([hidden]) {
+  /* Keep existing height, safe-area padding, grid, GPS hiding and z-order. */
+  background:var(--rl-material-nav,var(--rl-theme-nav))!important;
+  border:1px solid var(--rl-material-edge)!important;
+  border-radius:24px 24px 0 0;
+  box-shadow:var(--rl-material-shadow),inset 0 1px 0 var(--rl-material-rim)!important;
+ }
+ @supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))) {
+  :root #app :is(.app-shell,.app-shell:has(#activity-result))>.mobile-nav[data-slide-navigation]:not([hidden]) {
+   background:linear-gradient(180deg,color-mix(in srgb,var(--rl-material-rim) 24%,transparent),transparent 72%),color-mix(in srgb,var(--rl-material-nav,var(--rl-theme-nav)) var(--rl-h11-glass-opacity,86%),transparent)!important;
+   backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);
+  }
+ }
+ /* Inset the outer rail only at widths with room for all five controls.
+    Do not toggle geometry from JS readiness (would create layout feedback). */
+ @media (min-width:400px) {
+  :root #app :is(.app-shell,.app-shell:has(#activity-result))>.mobile-nav[data-slide-navigation]:not([hidden]) {
+   left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));width:auto;
+   border-radius:24px 24px 12px 12px;
+  }
+ }
+ :root #app :is(.app-shell,.app-shell:has(#activity-result))>.mobile-nav[data-slide-ready][data-slide-indicator]::before {
+  border-radius:18px;
+  background:var(--rl-control-choice-bg);
+  background-image:linear-gradient(155deg,var(--rl-material-selection-glint),transparent 68%);
+  box-shadow:var(--rl-material-selection-shadow);
+ }
+ /* The moving selection is the sole fill; legacy page-specific active
+    background must not remain beneath it during a drag. */
+ :root[data-app-theme] #app :is(.app-shell,.app-shell:has(#activity-result))>.mobile-nav[data-slide-navigation][data-slide-ready][data-slide-indicator]>a.mobile-link:is([aria-current="page"],.is-active,:hover) {
+  background:transparent!important;box-shadow:none!important;border-color:transparent!important;
+ }
+ /* The selected route is not indicated by color alone. */
+ :root #app :is(.app-shell,.app-shell:has(#activity-result))>.mobile-nav>.mobile-link.is-active {font-weight:800!important;text-decoration:none;}
+ :root #app :is(.app-shell,.app-shell:has(#activity-result))>.mobile-nav>.mobile-link:focus-visible {outline:3px solid var(--rl-theme-focus)!important;outline-offset:-3px!important;}
+}
+/* Existing narrow/large-text layout can require two rows (122px at 320px).
+   Preserve the final content/action above the fixed rail. */
+@media screen and (max-width:380px) {
+ :root.rl-text-large #app :is(.app-shell,.app-shell:has(#activity-result)):has(>.mobile-nav[data-slide-navigation]:not([data-slide-ready]):not([hidden]))>.main-frame>.main-content {
+  padding-bottom:max(calc(140px + env(safe-area-inset-bottom,0px)),8.75rem)!important;
+ }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
+ :root #app :is(.app-shell,.app-shell:has(#activity-result))>.mobile-nav[data-slide-navigation]:not([hidden]) {
+  background:var(--rl-theme-nav)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  border-color:var(--rl-theme-control-border)!important;
+ }
+}
+@media (forced-colors:active) {
+ :root #app :is(.app-shell,.app-shell:has(#activity-result))>.mobile-nav[data-slide-navigation]:not([hidden]) {
+  background:Canvas!important;border-color:CanvasText!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ }
+ :root #app :is(.app-shell,.app-shell:has(#activity-result))>.mobile-nav[data-slide-ready][data-slide-indicator]::before {background:Canvas!important;border:2px solid Highlight!important;box-shadow:none!important;}
+}
+
+/* Scroll feedback is binary, updated at most once per animation frame. No
+   blur/opacity animation or layout change during scrolling. */
+@media screen and (max-width:800px){
+ :root #app :is(.app-shell,.app-shell:has(#activity-result))>.mobile-nav[data-motion-scrolled]:not([hidden]){box-shadow:0 -8px 28px color-mix(in srgb,var(--rl-theme-text) 16%,transparent),inset 0 1px 0 var(--rl-material-rim)!important;}
+}
+@media(forced-colors:active){:root #app :is(.app-shell,.app-shell:has(#activity-result))>.mobile-nav[data-motion-scrolled]:not([hidden]){box-shadow:none!important;}}
+
+/* the no-context learning entrance is ordinary content, not a
+   lesson's dark reading surface. Keep the existing lesson styling intact. */
+@media screen {
+ :root #app .app-shell:has(#learning-root > .card.stack[data-inquiry-localized]) {
+  background:var(--rl-theme-canvas);color:var(--rl-theme-text);
+ }
+ :root #app .app-shell:has(#learning-root > .card.stack[data-inquiry-localized]) > .main-frame {
+  background:var(--rl-theme-canvas);color:var(--rl-theme-text);
+ }
+ :root #app #learning-root > .card.stack[data-inquiry-localized] {
+  background:var(--rl-theme-surface);color:var(--rl-theme-text);
+  border-color:var(--rl-theme-divider);box-shadow:var(--rl-material-card-shadow);
+ }
+ :root #app #learning-root > .card.stack[data-inquiry-localized] :is(h1,p) {color:var(--rl-theme-text);}
+ :root #app #learning-root > .card.stack[data-inquiry-localized] > a.btn {
+  background:var(--rl-theme-subsurface);color:var(--rl-theme-text);
+  border:1px solid var(--rl-theme-control-border);min-height:44px;
+ }
+}
+/* Selection fill is the material indicator, not the legacy bright button.
+   Reset the old text-fill only while the indicator is actually available. */
+@media screen and (max-width:800px) {
+ :root #app .cp-app .cp-mobile-switch[data-slide-ready][data-slide-indicator] > button {
+  -webkit-text-fill-color:currentColor!important;
+ }
+}
+/* Empty/invalid legacy route panels still need the active theme. No scientific
+   text, route parameters, or fallback behavior are changed. */
+@media screen {
+ :root #app .app-shell:has([data-body-detail-source="saved-only"]) > .main-frame > .main-content,
+ :root #app .app-shell:has([data-gps-dynamic] > .gd-empty) > .main-frame > .main-content {
+  background:var(--rl-theme-canvas);color:var(--rl-theme-text);
+ }
+ :root #app [data-body-detail-source="saved-only"] {
+  background:var(--rl-theme-surface);color:var(--rl-theme-text);border-color:var(--rl-theme-divider);
+  box-shadow:var(--rl-material-card-shadow);
+ }
+ :root #app .main-content:has([data-body-detail-source="saved-only"]) .home-head h1,
+ :root #app [data-body-detail-source="saved-only"] :is(h2,p) {color:var(--rl-theme-text);}
+ :root #app [data-body-detail-source="saved-only"] > a.btn {
+  background:var(--rl-theme-subsurface);color:var(--rl-theme-text);border:1px solid var(--rl-theme-control-border);
+  -webkit-text-fill-color:currentColor;min-height:44px;
+ }
+ :root #app [data-body-detail-source="saved-only"] > a.btn.primary {
+  background:var(--rl-theme-action);color:var(--rl-theme-on-action);border-color:var(--rl-theme-action);
+ }
+}
+
+/* Separate ordinary choice fills from their tracks. Do not recolor science,
+   alerts, data cards, native inputs or actual checked checkboxes. */
+@media screen{
+ :root[data-app-theme] #app :is(.cp-mobile-switch,.s2-choice-row,.rv4-tabs,.gps-v2-tabs,.gd-tabs){background:var(--rl-control-track);}
+}
+
+
+/* latest run metrics. Keep the original labels,
+   data, links and formatters. A value and its unit form one layout item.
+   Wrap metric columns rather than splitting a pace or duration. */
+:root #app .home-v3 .hx-latest-fig {
+ display:flex; flex-wrap:wrap; align-items:stretch; gap:8px;
+}
+:root #app .home-v3 .hx-latest-fig>div {
+ display:flex; flex-direction:column; flex:1 1 6rem; min-inline-size:min-content;
+ max-inline-size:100%; justify-content:flex-end; align-items:center; gap:4px;
+ padding:10px 4px; text-align:center; background:transparent; border:0; box-shadow:none;
+}
+:root #app .home-v3 .hx-latest-fig small {
+ flex:1 0 auto; min-block-size:2.5em; display:flex; align-items:flex-end; justify-content:center;
+ margin:0; line-height:1.25; font-size:.75rem; overflow-wrap:normal;
+}
+:root #app .home-v3 .hx-latest-fig .hx-latest-value {
+ display:inline-flex; align-items:baseline; justify-content:center; gap:.24em;
+ max-inline-size:100%; white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+:root #app .home-v3 .hx-latest-fig strong {
+ font-size:clamp(1.05rem,4.7cqi,1.55rem); line-height:1.25; white-space:nowrap;
+ overflow-wrap:normal; font-weight:850; text-align:center;
+}
+:root #app .home-v3 .hx-latest-fig em {
+ font-size:.72rem; line-height:1.25; white-space:nowrap; overflow-wrap:normal;
+}
+@container latest-run (max-width:18rem) {
+ :root #app .home-v3 .hx-latest-fig>div {flex-basis:100%; padding:6px 0; align-items:flex-start;}
+ :root #app .home-v3 .hx-latest-fig small {min-block-size:0; align-items:center;}
+}
+@media(forced-colors:active) {
+ :root #app .home-v3 .hx-latest-fig>div {border-bottom:1px solid CanvasText;}
+}
+
+/* single outer course card; use whitespace and row
+   separators inside it. Keep the two distinct actions and confirmation. */
+:root #app .record-v3.rv-course .rv-course-setup .rv-course-select-strip{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ padding:8px 0 0;border-radius:0;
+}
+:root #app .record-v3.rv-course .rv-course-setup .rv-preset-list{
+ gap:0;max-height:none;
+}
+:root #app .record-v3.rv-course .rv-course-setup .rv-preset-item{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ border-top:1px solid var(--rl-theme-divider)!important;border-radius:0;
+ padding:12px 0;gap:10px;
+}
+:root #app .record-v3.rv-course .rv-preset-actions [data-course-use]{
+ background:var(--rl-theme-action)!important;color:var(--rl-theme-on-action)!important;
+ border:1px solid var(--rl-theme-action)!important;-webkit-text-fill-color:currentColor!important;
+ min-height:44px;
+}
+:root #app .record-v3.rv-course .rv-preset-actions [data-course-delete]{
+ background:transparent!important;color:var(--rl-theme-error-text)!important;
+ border:1px solid var(--rl-theme-error-border)!important;-webkit-text-fill-color:currentColor!important;
+ min-height:44px;
+}
+@media(forced-colors:active){
+ :root #app .record-v3.rv-course .rv-preset-actions button{forced-color-adjust:auto;}
+}
+
+/* shared material tokens. Opt in surface by surface; never repurpose
+   science, warning, selection, figure or series colors for decoration. */
+:root{
+ --rl-v4-canvas:#111c29;--rl-v4-surface:#203142;--rl-v4-detail:#182737;
+ --rl-v4-edge:#42596b;--rl-metric-rule:#62798d;--rl-v4-control:#789ba8;--rl-v4-ink:#f1f9fc;--rl-v4-muted:#bfd7df;
+ --rl-v4-accent:#83d5df;--rl-v4-glint:#83d5df12;--rl-v4-orbit:#a8c9ff0c;
+ --rl-v4-shadow:0 12px 28px #030a1455,0 2px 5px #030a1433,inset 0 1px 0 #d4edff14;
+ --rl-v4-elevation:linear-gradient(155deg,#26384b,#203142 54%,#1e2e40);
+ --rl-v4-hero:radial-gradient(ellipse at 96% 0%,#95bdf43a,transparent 62%),linear-gradient(137deg,#314760,#203142 78%);
+ --rl-v4-canvas-wash:radial-gradient(ellipse at 90% 0%,#274056 0%,#111c29 70%);
+ --rl-v4-pattern:#b8d9ff23;--rl-home-arc-end:25.4px;--rl-v4-radius:20px;--rl-v4-inner-radius:12px;
+}
+:root[data-app-theme="light"]{
+ --rl-v4-canvas:#e8edf2;--rl-v4-surface:#f8fafc;--rl-v4-detail:#e8eef4;
+ --rl-v4-edge:#c3ced8;--rl-metric-rule:#9baebf;--rl-v4-control:#6b8392;--rl-v4-ink:#17333b;--rl-v4-muted:#4c676b;
+ --rl-v4-accent:#14675e;--rl-v4-glint:#14675e0b;--rl-v4-orbit:#345d910a;
+ --rl-v4-shadow:0 10px 24px #28425d18,0 2px 5px #28425d12,inset 0 1px 0 #fff;
+ --rl-v4-elevation:linear-gradient(155deg,#fdfefe,#f3f6fa 62%,#edf2f7);
+ --rl-v4-hero:radial-gradient(ellipse at 96% 0%,#9bb9df69,transparent 62%),linear-gradient(137deg,#f4f8fd,#e6eef8 86%);
+ --rl-v4-canvas-wash:radial-gradient(ellipse at 90% 0%,#d4e1ee 0%,#e8edf2 72%);
+ --rl-v4-pattern:#345d9120;--rl-home-arc-end:25.7px;
+}
+/* Screen material for named button roles. Semantic theme colors stay available
+   to links, selected rails, warnings and the scientific renderers. */
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference){
+ :root[data-app-theme]{
+  --rl-material-nav:#142434;
+  --rl-button-primary-fill:#a3c1ee;
+  --rl-button-primary-ink:#102238;
+  --rl-button-primary-edge:#b8d1f6;
+  --rl-button-primary-glint:linear-gradient(170deg,#d1e2ff,#a3c1ee 58%,#8fadda);
+  --rl-button-primary-shadow:inset 0 1px 0 #e7f0ff,0 3px 7px #07101e69;
+  --rl-button-review-fill:#b7b8e8;
+  --rl-button-review-edge:#d0cef9;
+  --rl-button-review-glint:linear-gradient(151deg,#d8d8fb,#b7b8e8 58%,#a3a7da);
+  --rl-button-quiet-fill:#24374a;
+  --rl-button-quiet-edge:#7895ad;
+  --rl-material-input:#172636;
+  --rl-manual-required-edge:#b49983;
+  --rl-material-input-shadow:inset 0 1px 3px #050c1760;
+ }
+ :root[data-app-theme="light"]{
+  --rl-material-nav:#f5f8fc;
+  --rl-button-primary-fill:#315588;
+  --rl-button-primary-ink:#fff;
+  --rl-button-primary-edge:#345686;
+  --rl-button-primary-glint:linear-gradient(170deg,#41699f,#315588 58%,#29456e);
+  --rl-button-primary-shadow:inset 0 1px 0 #edf5ff47,0 3px 7px #243d6336;
+  --rl-button-review-fill:#554d83;
+  --rl-button-review-edge:#534a7e;
+  --rl-button-review-glint:linear-gradient(151deg,#695e98,#554d83 60%,#43406f);
+  --rl-button-quiet-fill:#edf3fa;
+  --rl-button-quiet-edge:#657b91;
+  --rl-material-input:#f4f8fc;
+  --rl-material-input-shadow:inset 0 1px 3px #253c5b21;
+ }
+ /* Record File carries its own paper and retains the established control palette. */
+ .ra-unified,.hx-reflection-card{
+  --rl-button-primary-fill:initial;
+  --rl-button-primary-ink:initial;
+  --rl-button-primary-edge:initial;
+  --rl-button-primary-glint:initial;
+  --rl-button-primary-shadow:initial;
+  --rl-button-quiet-fill:initial;
+  --rl-button-quiet-edge:initial;
+ }
+}
+/* First adoption: shared saved-result renderer only. Dynamic GPS routes and figure palettes are unchanged. */
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app .app-shell:has(#activity-result[data-result-theme])>.main-frame,
+ :root[data-app-theme] #app .app-shell:has(#activity-result[data-result-theme])>.main-frame>.main-content{
+  background:var(--rl-v4-canvas-wash,none),var(--rl-v4-canvas)!important;
+ }
+}
+
+/* application: everyday dashboard, ordered history, quiet input.
+   Keep semantic controls, selected fills and figures on their original tokens. */
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app .app-shell:has(:is(.home-v3,#activity-history,.record-v3:is(.rv-method,.rv-manual,.rv-course)))>.main-frame,
+ :root[data-app-theme] #app .app-shell:has(:is(.home-v3,#activity-history,.record-v3.rv-course))>.main-frame>.main-content{
+  background:var(--rl-v4-canvas-wash,none),var(--rl-v4-canvas)!important;
+ }
+ /* The entry routes use one canvas, not two independently sized gradients. */
+ :root[data-app-theme] #app .app-shell:has(.record-v3:is(.rv-method,.rv-manual))>.main-frame>.main-content{background:transparent!important}
+ /* Dashboard: one gentle directional highlight, not a texture on every card. */
+ :root[data-app-theme] #app .home-v3 .dashboard-widget:not(.dashboard-widget--hidden) .hx-card:not(.hx-condition,.hx-achievement){
+  background:var(--rl-v4-elevation,none),var(--rl-v4-surface);border-color:var(--rl-v4-edge);
+  border-radius:var(--rl-v4-radius);box-shadow:var(--rl-v4-shadow);color:var(--rl-v4-ink);
+ }
+ /* Keep the preview2 arc across the hero; the opaque metric plate and
+    action surface interrupt the pattern wherever the user reads. */
+ :root[data-app-theme] #app .home-v3 .dashboard-widget:not(.dashboard-widget--hidden) .hx-latest:not(.hx-condition,.hx-achievement){
+  background:repeating-radial-gradient(circle at 104% -28%,
+   transparent 0 23px,var(--rl-v4-pattern) 24px var(--rl-home-arc-end),transparent 27px 42px),
+   var(--rl-v4-hero,none),var(--rl-v4-surface);
+ }
+ :root[data-app-theme] #app .home-v3 .hx-latest::before,
+ :root[data-app-theme] #app .home-v3 .hx-latest .hx-orbit{display:none}
+ :root[data-app-theme] #app .home-v3 .hx-latest::after{
+  width:52%;height:1px;box-shadow:none;background:linear-gradient(90deg,var(--rl-material-rim),transparent);
+ }
+ :root[data-app-theme] #app .home-v3 .hx-latest-fig>div{
+  background:transparent;border:0;box-shadow:none;
+ }
+ :root[data-app-theme] #app .home-v3 .hx-latest-fig :is(small,em){color:var(--rl-v4-muted)}
+ :root[data-app-theme] #app .home-v3 .hx-latest-fig strong{color:var(--rl-v4-ink)}
+ :root[data-app-theme] #app .home-v3 .dashboard-custom-grid--editing .dashboard-widget-content>.hx-card{box-shadow:none}
+ /* Input: no competing decoration near fields. Course panels carry step numbers. */
+ :root[data-app-theme] #app .record-v3.rv-course .rv-course-flow>.rv-panel{
+  background:var(--rl-v4-elevation,none),var(--rl-v4-surface)!important;border-color:var(--rl-v4-edge)!important;
+  border-radius:var(--rl-v4-radius);box-shadow:var(--rl-v4-shadow)!important;
+ }
+ :root[data-app-theme] #app .record-v3:is(.rv-manual,.rv-course) .rv-panel::before{display:none}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-condition-pair>.rv-panel{
+  background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important;
+ }
+ :root[data-app-theme] #app .record-v3.rv-course .rv-flow-rail>span{
+  background:var(--rl-v4-detail)!important;border-color:var(--rl-v4-edge)!important;
+  border-radius:var(--rl-v4-inner-radius);color:var(--rl-v4-ink);
+ }
+ :root[data-app-theme] #app .record-v3.rv-course :is(.rv-step-index,.rv-flow-rail b){
+  background:var(--rl-v4-detail)!important;color:var(--rl-v4-accent)!important;
+ }
+ :root[data-app-theme] #app .record-v3.rv-method .rv-method-cards>a.rv-method-card{
+  --rl-method-base:#132e40;--rl-method-end:#266474;--rl-method-light:#65d8d43d;--rl-method-mark:#c7f5f2;--rl-method-edge:#6c9ba8;--rl-method-pattern:#d6f9fa;
+  background:radial-gradient(ellipse at 94% -16%,var(--rl-method-light),transparent 66%),linear-gradient(164deg,#ffffff24 0%,transparent 22%,transparent 76%,#142d4312 100%),linear-gradient(118deg,var(--rl-method-base) 10%,var(--rl-method-end) 100%)!important;
+  border-color:var(--rl-method-edge)!important;--rl-control-radius:22px;border-radius:var(--rl-control-radius)!important;
+  color:var(--rl-v4-ink);box-shadow:0 8px 20px #0d263b33,inset 0 1px 0 #ffffffb0,inset 1px 0 0 #ffffff24,inset 0 -2px 4px #102a3c26!important;
+  min-height:136px;isolation:isolate;gap:14px;
+ }
+ :root[data-app-theme] #app .record-v3.rv-method .rv-method-cards>a.rv-method-manual{
+  --rl-method-base:#382b3a;--rl-method-end:#86564e;--rl-method-light:#ffc2a34a;--rl-method-mark:#ffe0cd;--rl-method-edge:#b98781;--rl-method-pattern:#ffe2cf;
+ }
+ /* Saved-record reflection uses a light sage surface rather than the dark default. */
+ :root[data-app-theme=light] #app .record-v3.rv-method .rv-method-cards>a.rv-method-reflection{
+  --rl-method-base:#f4f9f5;--rl-method-end:#b5d2c0;--rl-method-light:#effaf0f2;--rl-method-mark:#285745;--rl-method-edge:#7b9f8d;--rl-method-pattern:#457f67;
+ }
+ :root[data-app-theme=light] #app .record-v3.rv-method .rv-method-cards>a.rv-method-gps{
+  --rl-method-base:#f3f8fa;--rl-method-end:#a6cfdc;--rl-method-light:#effffff2;--rl-method-mark:#214e60;--rl-method-edge:#789eac;--rl-method-pattern:#397d8c;
+ }
+ :root[data-app-theme=light] #app .record-v3.rv-method .rv-method-cards>a.rv-method-manual{
+  --rl-method-base:#fff8f3;--rl-method-end:#e6b6a7;--rl-method-light:#fff3e5ed;--rl-method-mark:#783e38;--rl-method-edge:#bb8a7f;--rl-method-pattern:#a65d4d;
+ }
+ :root[data-app-theme] #app .record-v3.rv-method .rv-method-cards>a.rv-method-card::before{display:block;z-index:-1;right:-25px;top:0;width:154px;height:100%;border:0;box-shadow:none;border-radius:0;opacity:.23;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 50%)}
+ :root[data-app-theme] #app .record-v3.rv-method .rv-method-cards>a.rv-method-gps::before{background:repeating-radial-gradient(circle at 77% 47%,transparent 0 18px,var(--rl-method-pattern) 19px,transparent 20px 33px)}
+ :root[data-app-theme] #app .record-v3.rv-method .rv-method-cards>a.rv-method-manual::before{background:repeating-linear-gradient(151deg,transparent 0 16px,var(--rl-method-pattern) 17px,transparent 18px 25px);opacity:.16}
+ :root[data-app-theme] #app .record-v3.rv-method .rv-method-cards>a.rv-method-card small{color:var(--rl-v4-muted);text-wrap:pretty}
+ :root[data-app-theme=light] #app .record-v3.rv-method .rv-method-cards>a.rv-method-card small{color:#344b56}
+ :root[data-app-theme] #app .record-v3.rv-method .rv-method-cards>a.rv-method-card strong{text-wrap:pretty}
+ :root[data-app-theme] #app .record-v3.rv-method .rv-method-cards>a.rv-method-card :is(.rv-method-mark,.rv-chevron){color:var(--rl-method-mark)!important}
+ :root[data-app-theme] #app .record-v3.rv-method .rv-method-cards .rv-method-mark{display:grid;place-items:center;inline-size:58px;block-size:58px;border:1px solid var(--rl-method-edge,var(--rl-theme-control-border));border-radius:18px;background:radial-gradient(ellipse at 25% 0%,#ffffffbe,transparent 67%),linear-gradient(145deg,color-mix(in srgb,var(--rl-method-base,var(--rl-theme-surface)) 68%,white),color-mix(in srgb,var(--rl-method-end,var(--rl-theme-surface)) 72%,white));box-shadow:inset 0 1px 0 #ffffffd0,inset 0 -2px 5px #183f5420,0 4px 9px #0e29352e;font-size:22px;line-height:1}
+ :root[data-app-theme] #app .record-v3.rv-method .rv-method-mark svg{width:37px;height:37px;max-width:100%;max-height:100%}
+ :root[data-app-theme=dark] #app .record-v3.rv-method .rv-method-cards .rv-method-mark{background:radial-gradient(ellipse at 22% 0%,#ffffff36,transparent 68%),linear-gradient(145deg,color-mix(in srgb,var(--rl-method-end,var(--rl-theme-surface)) 73%,white),var(--rl-method-base,var(--rl-theme-surface)));box-shadow:inset 0 1px 0 #ffffff70,inset 0 -2px 5px #0003,0 4px 10px #0004}
+}
+
+/* Warm preview inside the common shared dashboard, not a second journal renderer. */
+@media screen and (forced-colors:none){
+ :root #app .home-v3 .hx-reflection-card{--hj-paper:#243442;--hj-panel:#2d3e48;--hj-rule:#536777;--hj-ink:#eef5f8;--hj-muted:#c0d0d6;--hj-accent:#e2c8a5;--hj-control:#8cabb5}
+ :root[data-app-theme=light] #app .home-v3 .hx-reflection-card{--hj-paper:#f8f5ee;--hj-panel:#eee9df;--hj-rule:#c6c0b4;--hj-ink:#24353c;--hj-muted:#4c6067;--hj-accent:#80613c;--hj-control:#75858a}
+ :root #app .home-v3 .hx-reflection-card .hx-reflection-latest{background:var(--hj-paper);border:1px solid var(--hj-rule);border-inline-start:4px solid var(--hj-accent);border-radius:14px;gap:.6rem;padding:.85rem;color:var(--hj-ink)}
+ :root #app .home-v3 .hx-reflection-card .hx-journal-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.3rem .6rem;flex-wrap:wrap}
+ :root #app .home-v3 .hx-reflection-card .hx-journal-heading strong{font-size:1.25rem;color:var(--hj-ink)}
+ :root #app .home-v3 .hx-reflection-card .hx-journal-source{border:1px solid var(--hj-control);border-radius:7px;font-size:.75rem;padding:2px 6px;color:var(--hj-muted)}
+ :root #app .home-v3 .hx-reflection-card .hx-reflection-facts{display:flex;flex-wrap:wrap;align-items:stretch;text-align:start;border-top:1px solid var(--hj-rule);padding-top:.6rem;gap:.65rem .85rem}
+ :root #app .home-v3 .hx-reflection-card .hx-reflection-facts>div{display:flex;flex-direction:column;justify-content:flex-end;gap:.15rem;flex:1 1 min-content;min-width:min-content}
+ :root #app .home-v3 .hx-reflection-card .hx-reflection-facts b{white-space:nowrap;font-size:1.1rem;line-height:1.45;color:var(--hj-ink);font-variant-numeric:tabular-nums}
+ :root #app .home-v3 .hx-reflection-card .hx-reflection-facts em{font-size:.72rem;font-style:normal}
+ :root #app .home-v3 .hx-reflection-card .hx-reflection-latest small{color:var(--hj-muted)}
+ :root #app .home-v3 .hx-reflection-card .hx-reflection-preview{background:var(--hj-panel);color:var(--hj-ink);border-radius:8px;padding:.65rem .75rem;margin:0;overflow-wrap:anywhere}
+ :root #app .home-v3 .hx-reflection-card .hx-reflection-latest .hx-condition-explore{border:1px solid var(--hj-control);background:var(--hj-panel);color:var(--hj-ink);border-radius:10px;min-height:44px;text-decoration:none}
+}
+
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app .app-shell:has(:is(#practice-root,[data-measurement-v2],[data-gps-review],#consultation-root))>.main-frame,
+ :root[data-app-theme] #app .app-shell:has(:is(#practice-root,[data-measurement-v2],[data-gps-review],#consultation-root))>.main-frame>.main-content{background:var(--rl-v4-canvas)!important}
+}
+/* Continue the existing practice canvas below short content on
+   mobile. Do not alter the content height, navigation geometry, desktop
+   gutters or the forced-colors palette. */
+@media screen and (max-width:800px) and (forced-colors:none){
+ :root[data-app-theme] #app .app-shell:has(>.main-frame>.main-content>#practice-root){background:var(--rl-v4-canvas)!important}
+}
+
+/* follow-up: a single enclosing card per step, no decorative inner frames.
+   Real inputs, buttons, warning states, and explicit delete confirmation remain. */
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app .record-v3.rv-course .rv-course-setup :is(.rv-course-select-strip,.rv-preset-list,.rv-preset-item,.rv-inline-preset-tools),
+ :root[data-app-theme] #app .record-v3.rv-course .rv-course-summary :is(.rv-summary-line,.rv-commit-group){
+  background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important;min-width:0;
+ }
+ :root[data-app-theme] #app .record-v3.rv-course .rv-course-setup .rv-course-select-strip{padding:.4rem 0 0}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-course-setup .rv-preset-item{padding:.75rem 0;gap:.55rem;border-bottom:1px solid var(--rl-v4-edge)!important}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-course-setup .rv-preset-item>div:first-child{flex:1 1 11rem;min-width:0;gap:.2rem}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-preset-item strong{color:var(--rl-v4-ink);font-size:1rem;overflow-wrap:anywhere}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-preset-conditions{color:var(--rl-v4-muted);font-size:.8rem;line-height:1.55;overflow-wrap:anywhere}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-preset-actions{width:auto;flex:1 1 11rem;justify-content:flex-start;gap:.5rem}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-preset-actions button{flex:1 1 4.5rem;min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-preset-actions [data-course-use]{background:var(--rl-v4-accent)!important;border-color:var(--rl-v4-accent)!important;color:#111c29!important;-webkit-text-fill-color:currentColor!important}
+ :root[data-app-theme="light"] #app .record-v3.rv-course .rv-preset-actions [data-course-use]{color:#fff!important}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-preset-actions [data-course-delete]{background:transparent!important;border-color:transparent!important;color:var(--rl-theme-error-text)!important;text-decoration:underline;text-underline-offset:.18em}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-preset-actions [data-course-delete]:focus-visible{outline:3px solid var(--rl-theme-focus);outline-offset:2px}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-course-setup .rv-inline-preset-tools{padding:.8rem 0 0;margin-top:.85rem;border-top:1px solid var(--rl-v4-edge)!important;gap:.65rem}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-inline-preset-status{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .6rem;min-width:0}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-inline-preset-status strong{color:var(--rl-v4-muted);font-size:.8rem}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-inline-preset-status span{color:var(--rl-v4-ink);overflow-wrap:anywhere}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-course-summary .rv-summary-facts{gap:0;grid-template-columns:minmax(0,1fr)}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-course-summary .rv-summary-line{min-height:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem .7rem;padding:.6rem 0;border-bottom:1px solid var(--rl-v4-edge)!important}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-course-summary .rv-summary-line strong{color:var(--rl-v4-ink);text-align:start;font-size:.9rem;overflow-wrap:anywhere}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-course-summary .rv-summary-line span{color:var(--rl-v4-muted)}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-course-summary .rv-commit-group{padding:.8rem 0 0}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-course-confirm{flex-basis:100%;min-width:0}
+ :root[data-app-theme] #app .record-v3.rv-course .rv-block-heading h2{min-width:0;overflow-wrap:anywhere}
+}
+
+/* A step is the card. Subsections for slope and surface use the same paper. */
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app .main-content .record-v3.rv-course.rv-proposed-desk .rv-course-grid.rv-course-flow>section.rv-course-conditions .rv-condition-pair>section.rv-panel{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:.45rem 0!important;min-width:0;
+ }
+ :root[data-app-theme] #app .main-content .record-v3.rv-course.rv-proposed-desk .rv-course-grid.rv-course-flow>section.rv-course-conditions .rv-condition-pair>section.rv-step-slope{
+  border-bottom:1px solid var(--rl-v4-edge)!important;padding-bottom:1rem!important;
+ }
+ :root[data-app-theme] #app .main-content .record-v3.rv-course.rv-proposed-desk .rv-course-grid.rv-course-flow>section.rv-course-conditions .rv-condition-pair>section.rv-panel::before,
+ :root[data-app-theme] #app .main-content .record-v3.rv-course.rv-proposed-desk .rv-course-grid.rv-course-flow>section.rv-course-conditions .rv-condition-pair>section.rv-panel::after{display:none}
+}
+
+/* course picker: an entry-sized control, and distinct native modals for
+   choosing vs deleting. Modal height is independent of saved-course count. */
+#app .record-v3.rv-course .rv-course-picker{display:flex;align-items:center;justify-content:space-between;text-align:start;gap:.75rem;width:100%;min-height:64px;padding:.8rem .9rem;border:1px solid var(--rl-v4-control);border-radius:12px;background:var(--rl-v4-detail);color:var(--rl-v4-ink);font:inherit}
+#app .record-v3.rv-course .rv-course-row-copy{display:grid;gap:.25rem;min-width:0;overflow-wrap:anywhere;text-align:start}
+#app .record-v3.rv-course .rv-course-row-copy strong{font-size:1rem;color:var(--rl-v4-ink);line-height:1.4;overflow-wrap:anywhere}
+#app .record-v3.rv-course .rv-course-row-copy small{font-size:.8rem;color:var(--rl-v4-muted);line-height:1.5}
+#app .record-v3.rv-course .rv-course-loaded{font-weight:750;color:var(--rl-v4-accent)}
+#app .record-v3.rv-course .rv-library-manage-link{display:flex;justify-content:flex-end}
+#app .record-v3.rv-course .rv-library-manage-link button{background:transparent;border:0;color:var(--rl-v4-ink);text-decoration:underline;text-underline-offset:.2em;min-height:44px;padding:.4rem .1rem;font:inherit;font-size:.85rem}
+#app .record-v3.rv-course .rv-course-library:not([open]){display:none!important}
+#app .record-v3.rv-course .rv-course-library[open]{box-sizing:border-box;display:flex;flex-direction:column;gap:.6rem;position:fixed;inset:0;margin:auto;width:min(calc(100% - 24px),34rem);max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;padding:1rem;border:1px solid var(--rl-v4-control);border-radius:20px;background:var(--rl-v4-surface);color:var(--rl-v4-ink);box-shadow:0 12px 48px #0005}
+#app .record-v3.rv-course .rv-course-library::backdrop{background:#091522b8}
+#app .record-v3.rv-course .rv-library-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-width:0}
+#app .record-v3.rv-course .rv-library-head h2{font-size:1.15rem;line-height:1.4;margin:0;min-width:0;overflow-wrap:anywhere;color:var(--rl-v4-ink)}
+#app .record-v3.rv-course .rv-library-head button{min-width:44px;min-height:44px;flex:none;border:1px solid var(--rl-v4-control);border-radius:10px;background:var(--rl-v4-detail);color:var(--rl-v4-ink);font-size:1.4rem}
+#app .record-v3.rv-course .rv-library-help,#app .record-v3.rv-course .rv-library-count,#app .record-v3.rv-course .rv-library-notice{color:var(--rl-v4-muted);font-size:.83rem;line-height:1.5;margin:0;overflow-wrap:anywhere}
+#app .record-v3.rv-course .rv-library-search{display:grid;gap:.3rem;font-size:.82rem;color:var(--rl-v4-ink);min-width:0}
+#app .record-v3.rv-course .rv-library-search input{width:100%;min-width:0;min-height:44px;box-sizing:border-box;border:1px solid var(--rl-v4-control);border-radius:10px;background:var(--rl-v4-detail);color:var(--rl-v4-ink);font:inherit;padding:.5rem .7rem}
+#app .record-v3.rv-course .rv-library-list{min-width:0;min-height:5rem;max-height:50vh;max-height:50dvh;overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--rl-v4-edge)}
+#app .record-v3.rv-course .rv-library-row{display:block!important;background:transparent!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--rl-v4-control)!important;border-radius:0;padding:0;min-width:0}
+#app .record-v3.rv-course .rv-library-row[hidden],#app .record-v3.rv-course [data-course-no-match][hidden]{display:none!important}
+#app .record-v3.rv-course .rv-library-row:last-of-type{border-bottom:0!important}
+#app .record-v3.rv-course .rv-library-choice,#app .record-v3.rv-course .rv-library-manage-row{display:flex;align-items:center;justify-content:space-between;gap:.65rem;width:100%;min-width:0;min-height:64px;text-align:start;padding:.75rem .3rem;border:0;background:transparent;color:var(--rl-v4-ink);font:inherit}
+#app .record-v3.rv-course .rv-library-choice:focus-visible,#app .record-v3.rv-course .rv-course-picker:focus-visible,#app .record-v3.rv-course .rv-course-library button:focus-visible,#app .record-v3.rv-course .rv-library-manage-link button:focus-visible{outline:3px solid var(--rl-theme-focus);outline-offset:-3px}
+#app .record-v3.rv-course .rv-library-arrow{flex:none;font-size:1.5rem;color:var(--rl-v4-muted)}
+#app .record-v3.rv-course .rv-library-manage-row{flex-wrap:wrap}
+#app .record-v3.rv-course .rv-library-manage-row .rv-course-row-copy{flex:1 1 8rem}
+#app .record-v3.rv-course .rv-library-delete{flex:none;min-width:60px;min-height:44px}
+#app .record-v3.rv-course .rv-library-list .rv-course-confirm{margin:.25rem 0 .7rem}
+#app .record-v3.rv-course .rv-library-list .rv-course-confirm p{overflow-wrap:anywhere}
+@media(forced-colors:active){#app .record-v3.rv-course .rv-course-library[open]{background:Canvas;color:CanvasText;border:1px solid CanvasText}#app .record-v3.rv-course .rv-library-choice,#app .record-v3.rv-course .rv-library-manage-link button{color:ButtonText}}
+
+/* optional record input screens. One surface per task; actual controls,
+   pending/invalid states, anatomy and licensed ROF illustrations stay intact. */
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app .app-shell:has(:is(.environment-v4,.gait-v4,.cx-page,.rv4-page[data-rof-v4-root],.rr-page))>.main-frame,
+ :root[data-app-theme] #app .app-shell:has(:is(.environment-v4,.gait-v4,.cx-page,.rv4-page[data-rof-v4-root],.rr-page))>.main-frame>.main-content{background:var(--rl-v4-canvas)!important}
+ :root[data-app-theme] #app .main-content :is(.environment-v4 .e4-panel,.gait-v4 .g4-panel,.cx-page .cx-main-card,.cx-page .cx-notes-column,.rv4-page[data-rof-v4-root] .rv4-card){
+   background:var(--rl-optional-surface,var(--rl-v4-surface))!important;border:1px solid var(--rl-optional-edge,var(--rl-v4-edge))!important;border-radius:var(--rl-optional-radius,var(--rl-v4-radius));box-shadow:var(--rl-optional-shadow,var(--rl-v4-shadow))!important;color:var(--rl-v4-ink);min-width:0
+ }
+ :root[data-app-theme] #app .main-content :is(.environment-v4 .e4-panel,.gait-v4 .g4-panel,.cx-page .cx-main-card,.rv4-page[data-rof-v4-root] .rv4-card)::before{display:none}
+ :root[data-app-theme] #app .main-content :is(.environment-v4 .e4-top h2,.gait-v4 .g4-panel-top h2,.gait-v4 .g4-runwalk h3,.cx-page .cx-card-header h2,.cx-page .cx-notes-heading h2,.cx-page .cx-field-title label,.rv4-page .rv4-title h2){color:var(--rl-v4-ink)}
+ :root[data-app-theme] #app .main-content :is(.environment-v4 .e4-label,.environment-v4 .e4-label-text,.gait-v4 .g4-label,.gait-v4 .g4-field-title,.cx-page .cx-chosen-head,.cx-page .cx-picker-title){color:var(--rl-v4-ink)}
+ :root[data-app-theme] #app .main-content :is(.environment-v4 .e4-help,.environment-v4 .e4-top small,.environment-v4 .e4-summary p,.gait-v4 .g4-note,.gait-v4 .g4-panel-top small,.gait-v4 .g4-summary p,.cx-page .cx-main-hint,.cx-page .cx-notes-heading p,.cx-page .cx-transfer-status,.cx-page .cx-counter,.cx-page .cx-no-selection){color:var(--rl-v4-muted)}
+ :root[data-app-theme] #app .main-content :is(.environment-v4 .e4-summary,.gait-v4 .g4-runwalk,.cx-page .cx-main-card>.cx-transfer,.cx-page .cx-picker,.cx-page .cx-notes-column>.cx-field-card){
+   background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important;border-top:1px solid var(--rl-v4-edge)!important;padding:.85rem 0;margin-top:.7rem;min-width:0
+ }
+ :root[data-app-theme] #app .main-content :is(.environment-v4 .e4-summary strong,.gait-v4 .g4-summary strong,.cx-page .cx-chosen-count){color:var(--rl-v4-ink)}
+ :root[data-app-theme] #app .main-content .cx-page .cx-notes-column{padding:1rem;grid-template-columns:minmax(0,1fr);gap:.1rem}
+ :root[data-app-theme] #app .main-content .cx-page .cx-notes-column>.cx-field-card{margin:0}
+ :root[data-app-theme] #app .main-content .cx-page .cx-notes-heading{padding:0 0 .65rem}
+ :root[data-app-theme] #app .main-content :is(.environment-v4 .e4-temperature,.environment-v4 textarea,.gait-v4 .g4-step-input,.gait-v4 .g4-number,.cx-page .cx-field-card textarea,.cx-page .cx-field-card input){
+   background:var(--rl-optional-input,var(--rl-v4-detail));border-color:var(--rl-optional-input-edge,var(--rl-v4-control));color:var(--rl-v4-ink)
+ }
+ :root[data-app-theme] #app .main-content :is(.environment-v4 .e4-temperature input,.gait-v4 .g4-step-input input,.gait-v4 .g4-number input){color:var(--rl-v4-ink);-webkit-text-fill-color:currentColor}
+ :root[data-app-theme] #app .main-content :is(.environment-v4 .e4-temperature b,.gait-v4 .g4-step-input b,.gait-v4 .g4-number small){color:var(--rl-v4-muted)}
+ :root[data-app-theme] #app .main-content :is(.environment-v4 textarea,.cx-page textarea,.cx-page input)::placeholder{color:var(--rl-v4-muted);opacity:1}
+ :root[data-app-theme] #app .main-content .gait-v4 .g4-summary p{flex-wrap:wrap;gap:.3rem .6rem}
+ :root[data-app-theme] #app .main-content .rv4-page[data-rof-v4-root] .rv4-rail{background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important}
+ :root[data-app-theme] #app .main-content .rv4-page[data-rof-v4-root] .rv4-description{background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important;border-top:1px solid var(--rl-v4-edge)!important;border-bottom:1px solid var(--rl-v4-edge)!important;padding:.65rem 0}
+ :root[data-app-theme] #app .main-content .rv4-page[data-rof-v4-root] .rv4-current{background:var(--rl-v4-detail)!important;color:var(--rl-v4-ink)}
+ :root[data-app-theme] #app .main-content .rv4-page[data-rof-v4-root] .rv4-current:not([data-rof-v4-selected="true"]){border-color:var(--rl-v4-control)}
+ :root[data-app-theme] #app .main-content .rv4-page[data-rof-v4-root] :is(.rv4-current strong,.rv4-description>strong){color:var(--rl-v4-ink)}
+ :root[data-app-theme] #app .main-content .rv4-page[data-rof-v4-root] :is(.rv4-current p,.rv4-current small:not(.rv4-state-label),.rv4-description>small,.rv4-rail-top,.rv4-axis-ends,.rv4-adjust span){color:var(--rl-v4-muted)}
+ :root[data-app-theme] #app .main-content .rv4-page[data-rof-v4-root] .rv4-current>output{color:var(--rl-v4-ink)}
+ :root[data-app-theme] #app .main-content .rv4-page[data-rof-v4-root] .rv4-current.is-empty>output{color:var(--rl-v4-muted)}
+ :root[data-app-theme] #app .main-content .rv4-page[data-rof-v4-root] .rv4-meta-intro{background:transparent!important;border:0!important;color:var(--rl-v4-muted);padding-inline:0}
+}
+
+/* legacy ownership cleanup, manual entry only. The control contract owns
+   enabled/selected/disabled controls; native inputs and warning colors remain.
+   Preserve the existing palette across the cascade. */
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app .record-v3.rv-manual{
+  --rl-control-rest-shadow:0 1px 3px color-mix(in srgb,var(--rl-theme-text) 9%,transparent),inset 0 1px 0 var(--rl-material-rim);
+  --rl-control-selected-shadow:inset 0 0 0 1px var(--rl-theme-selected-border),var(--rl-material-selection-shadow);
+ }
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-manual-grid>.rv-panel{
+  background:var(--rl-entry-surface)!important;border-color:var(--rl-entry-edge)!important;border-radius:22px;
+  box-shadow:0 6px 17px #102b3d28,inset 0 1px 0 #ffffff72!important;
+ }
+ :root[data-app-theme] #app :is(.record-v3.rv-manual,.rr-page){--rl-entry-icon:#b8dfe8;--rl-entry-icon-bg:#284b60;--rl-entry-row-rule:#526d80;}
+ :root[data-app-theme] #app .record-v3.rv-manual{--rl-entry-surface:radial-gradient(ellipse at 95% 0%,#577b942b,transparent 58%),linear-gradient(145deg,#233f53,#172c3d);--rl-entry-edge:#526d80;--rl-entry-input:#112b3e;--rl-entry-input-edge:#819eae;--rl-entry-track:#102838;--rl-entry-select:#b1e4e5;--rl-entry-select-ink:#142d3a;--rl-entry-select-edge:#79b9c4;--rl-entry-select-glint:#efffffc2;--rl-entry-rest:#233e51}
+ :root[data-app-theme="light"] #app :is(.record-v3.rv-manual,.rr-page){--rl-entry-icon:#255467;--rl-entry-icon-bg:#d6e8ef;--rl-entry-row-rule:#b1c4ce;}
+ :root[data-app-theme="light"] #app .record-v3.rv-manual{--rl-entry-surface:radial-gradient(ellipse at 90% 0%,#ffffffd9,transparent 57%),linear-gradient(142deg,#f8fafc,#dce7ef);--rl-entry-edge:#b1c4ce;--rl-entry-input:#f8fafb;--rl-entry-input-edge:#64818e;--rl-entry-track:#cbd9e3;--rl-entry-select:#b7e5e1;--rl-entry-select-ink:#143b46;--rl-entry-select-edge:#376f77;--rl-entry-select-glint:#ffffffeb;--rl-entry-rest:#f4f8fa}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-secondary .rv-links{gap:0}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-secondary .rv-links>a.rv-link{--rl-control-radius:0px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:65px;padding:10px 2px;gap:12px;transform:none}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-secondary .rv-links>a.rv-link+a.rv-link{border-top:1px solid var(--rl-entry-row-rule)!important}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-secondary .rv-links>a.rv-link:hover{background:color-mix(in srgb,var(--rl-entry-icon-bg) 45%,transparent)!important}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-secondary .rv-links>a.rv-link .rv-link-icon{background:var(--rl-entry-icon-bg)!important;color:var(--rl-entry-icon)!important;border:1px solid var(--rl-entry-row-rule)!important;border-radius:13px;box-shadow:inset 0 1px 0 #ffffff50}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-bottom-actions>.rv-main-button{--rl-button-variant-fill:#ff987e;--rl-button-variant-glint:linear-gradient(155deg,#ffbb9f,#ff8569);--rl-button-variant-edge:#db6c53;--rl-button-primary-ink:#301b20;--rl-button-primary-shadow:0 5px 12px #b44d2930,inset 0 1px 0 #fff8;--rl-control-radius:17px;--rl-control-primary-height:56px}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary>.rv-choice-row{
+  background:var(--rl-entry-track)!important;border:1px solid var(--rl-entry-input-edge)!important;box-shadow:inset 0 2px 4px #102b3d24!important;border-radius:17px;padding:4px;gap:4px;
+ }
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-gait-entry{
+  padding:13px 0 0;background:transparent!important;border:0!important;
+  border-top:1px solid var(--rl-v4-edge)!important;border-radius:0;box-shadow:none!important;
+ }
+
+  :root[data-app-theme] #app .record-v3.rv-manual .rv-primary :is(.rv-unit-input,.rl-date-control){background:var(--rl-entry-input)!important;border:1px solid var(--rl-entry-input-edge)!important;box-shadow:inset 0 1px 3px #152a3b15!important;border-radius:14px;color:var(--rl-theme-text)!important}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary .rv-unit-input{min-height:62px;padding:7px 11px}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary .rl-date-control{min-height:51px;padding-inline:11px}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary .rl-date-icon{color:var(--rl-theme-text)!important}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary .rl-date-control:focus-within{outline:3px solid var(--rl-theme-focus);outline-offset:2px}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary .rv-unit-input input{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;padding:4px 0;min-height:0;font-size:clamp(1.12rem,4.7vw,1.65rem);font-variant-numeric:tabular-nums;outline:none;color:var(--rl-theme-text);-webkit-text-fill-color:currentColor}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary [data-required-ok="false"]>.rv-unit-input{border-color:var(--rl-theme-error-border)!important}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary .rv-unit-input:focus-within{outline:3px solid var(--rl-theme-focus);outline-offset:2px}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary :is(.rv-choice,.rv-gait-options button){--rl-control-radius:13px;--rl-control-rest-shadow:0 1px 2px #142c3a12;--rl-button-quiet-fill:var(--rl-entry-rest);--rl-control-height:46px}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary :is(.rv-choice,.rv-gait-options button)[aria-pressed="true"]{--rl-control-choice-bg:linear-gradient(150deg,var(--rl-entry-select-glint),transparent 65%),var(--rl-entry-select);--rl-theme-selected-text:var(--rl-entry-select-ink);--rl-theme-selected-border:var(--rl-entry-select-edge);--rl-control-selected-shadow:0 3px 6px #142c3a36,inset 0 1px 0 #ffffffb3,inset 0 0 0 1px var(--rl-entry-select-edge)}
+ /* Independent activity choices: retain a visible boundary without heavy elevation. */
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary .rv-gait-options button[aria-pressed="false"]{--rl-button-quiet-fill:var(--rl-entry-input);--rl-button-quiet-edge:var(--rl-entry-input-edge);--rl-control-rest-shadow:inset 0 1px 0 #ffffff20;}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary .rv-gait-options button[aria-pressed="true"]{--rl-control-selected-shadow:0 2px 5px #142c3a36,inset 0 1px 0 #ffffffb3,inset 0 0 0 1px var(--rl-entry-select-edge);}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary>.rv-section-title{margin-bottom:12px}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary>.rv-date{margin-top:16px}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary>.rv-numbers{margin-top:16px}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary>.rv-gait-entry{margin-top:16px}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-secondary .rv-links>a.rv-link .rv-link-content small{white-space:normal;overflow-wrap:anywhere}
+ :root[data-app-theme] #app :is(.record-v3.rv-manual .rv-secondary .rv-links>a.rv-link,.rr-page .rr-row)[href="#/record-rof"]{--rl-entry-icon:#eadcff;--rl-entry-icon-bg:#4a3d68}
+ :root[data-app-theme] #app :is(.record-v3.rv-manual .rv-secondary .rv-links>a.rv-link,.rr-page .rr-row)[href="#/record-compare"]{--rl-entry-icon:#f8dfbb;--rl-entry-icon-bg:#5b4933}
+ :root[data-app-theme] #app :is(.record-v3.rv-manual .rv-secondary .rv-links>a.rv-link,.rr-page .rr-row)[href="#/record-environment"]{--rl-entry-icon:#c6eed7;--rl-entry-icon-bg:#305749}
+ :root[data-app-theme] #app :is(.record-v3.rv-manual .rv-secondary .rv-links>a.rv-link,.rr-page .rr-row)[href="#/record-reflection"]{--rl-entry-icon:#ffd9cb;--rl-entry-icon-bg:#65433e}
+ :root[data-app-theme=light] #app :is(.record-v3.rv-manual .rv-secondary .rv-links>a.rv-link,.rr-page .rr-row)[href="#/record-rof"]{--rl-entry-icon:#5a4279;--rl-entry-icon-bg:#e4dcf2}
+ :root[data-app-theme=light] #app :is(.record-v3.rv-manual .rv-secondary .rv-links>a.rv-link,.rr-page .rr-row)[href="#/record-compare"]{--rl-entry-icon:#684a23;--rl-entry-icon-bg:#f1e2c8}
+ :root[data-app-theme=light] #app :is(.record-v3.rv-manual .rv-secondary .rv-links>a.rv-link,.rr-page .rr-row)[href="#/record-environment"]{--rl-entry-icon:#275e48;--rl-entry-icon-bg:#d3e9dd}
+ :root[data-app-theme=light] #app :is(.record-v3.rv-manual .rv-secondary .rv-links>a.rv-link,.rr-page .rr-row)[href="#/record-reflection"]{--rl-entry-icon:#813d33;--rl-entry-icon-bg:#f2dcd4}
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-gait-entry-title strong{color:var(--rl-theme-text);}
+}
+/* The accessible button remains a real 44px control, not a disclosure. */
+#app .record-v3.rv-manual .activity-knowledge-link>span[aria-hidden="true"]{order:-1;font-size:.72em;flex:none;}
+#app .record-v3.rv-manual .activity-knowledge-link>span:first-child{min-width:0;overflow-wrap:anywhere;}
+@media(forced-colors:active),(prefers-contrast:more){
+ #app .record-v3.rv-manual{--rl-control-rest-shadow:none;--rl-control-selected-shadow:inset 0 0 0 1px var(--rl-theme-selected-border);}
+}
+
+/* Ordinary auxiliary controls own their own material. Science anchors,
+   diagram geometry and scale inputs retain their existing rules. */
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app :is(.cx-page,.rv4-page[data-rof-v4-root]){
+  --rl-control-rest-shadow:0 1px 3px color-mix(in srgb,var(--rl-theme-text) 9%,transparent),inset 0 1px 0 var(--rl-material-rim);
+  --rl-control-selected-shadow:inset 0 0 0 1px var(--rl-theme-selected-border),var(--rl-material-selection-shadow);
+ }
+}
+@media(prefers-contrast:more){#app :is(.cx-page,.rv4-page[data-rof-v4-root]){--rl-control-rest-shadow:none;--rl-control-selected-shadow:inset 0 0 0 1px var(--rl-theme-selected-border);}}
+
+/* Ordinary gait/environment controls: shared material ownership. Retain
+   the warning, applied/pending state, and proportion-chart color contracts. */
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app :is(.gait-v4,.environment-v4){
+  --rl-control-rest-shadow:0 1px 3px color-mix(in srgb,var(--rl-theme-text) 9%,transparent),inset 0 1px 0 var(--rl-material-rim);
+  --rl-control-selected-shadow:inset 0 0 0 1px var(--rl-theme-selected-border),var(--rl-material-selection-shadow);
+ }
+}
+@media(prefers-contrast:more){#app :is(.gait-v4,.environment-v4){--rl-control-rest-shadow:none;--rl-control-selected-shadow:inset 0 0 0 1px var(--rl-theme-selected-border);}}
+
+@media(prefers-contrast:more){:root,:root[data-app-theme="light"]{--rl-v4-elevation:none;--rl-v4-hero:none;--rl-v4-canvas-wash:none;--rl-v4-pattern:transparent;--rl-v4-shadow:none;}}
+
+/* compact metric group and a quiet condition feature.
+   Card-local palette: do not recolor the condition history or editor. */
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app .home-v3 .dashboard-widget:not(.dashboard-widget--hidden) .hx-condition{
+  --condition-surface:#233346;--condition-raised:#2c3c51;--condition-text:#f1f5fb;--condition-secondary:#c5d0e0;
+  --condition-line:#8494ac;--condition-accent:#d4d9fb;--condition-on-accent:#25324c;--condition-selected:#394964;
+  background:linear-gradient(145deg,#344460,#233346 76%),var(--condition-surface);
+  border-color:var(--condition-line);box-shadow:var(--rl-v4-shadow);
+ }
+ :root[data-app-theme="light"] #app .home-v3 .dashboard-widget:not(.dashboard-widget--hidden) .hx-condition{
+  --condition-surface:#f3f5fa;--condition-raised:#e8edf6;--condition-text:#29394d;--condition-secondary:#4d5c72;
+  --condition-line:#8492ad;--condition-accent:#455780;--condition-on-accent:#fff;--condition-selected:#dce4f3;
+  background:linear-gradient(145deg,#f4f6fd,#e9edf7 80%),var(--condition-surface);
+ }
+ :root[data-app-theme] #app .home-v3 .hx-condition .hx-right{box-shadow:0 2px 5px #15274022,inset 0 1px 0 #ffffff35;}
+ :root[data-app-theme] #app .home-v3 .hx-condition .hx-condition-explore{margin-top:12px;min-width:0;white-space:normal;overflow-wrap:anywhere;}
+ :root[data-app-theme] #app .home-v3 .dashboard-widget:not(.dashboard-widget--hidden) .hx-latest:has(.hx-latest-fig){min-height:0;height:auto;padding-block:12px;}
+ :root[data-app-theme] #app .home-v3 .hx-latest .hx-latest-fig{
+  gap:0;margin-top:9px;max-width:none;border:1px solid var(--rl-metric-rule);border-radius:12px;
+  background:var(--rl-v4-detail);box-shadow:var(--rl-material-track-shadow);overflow:hidden;
+ }
+ :root[data-app-theme] #app .home-v3 .hx-latest-fig>div{padding:7px 5px;gap:3px;flex:1 1 0;min-inline-size:0;border-radius:0;}
+ :root[data-app-theme] #app .home-v3 .hx-latest-fig>div+div{border-inline-start:1px solid var(--rl-metric-rule);}
+ :root[data-app-theme] #app .home-v3 .hx-latest-fig small{min-block-size:1.25em;max-inline-size:100%;overflow-wrap:anywhere;}
+ :root[data-app-theme] #app .home-v3 .hx-latest-fig+.hx-condition-explore{margin-top:9px;}
+ @container latest-run (max-width:18rem){
+  :root[data-app-theme] #app .home-v3 .hx-latest-fig>div{flex:1 1 100%;flex-direction:row;align-items:center;justify-content:space-between;padding:7px 10px;gap:6px;}
+  :root[data-app-theme] #app .home-v3 .hx-latest-fig small{flex:1 1 0;min-inline-size:0;justify-content:flex-start;text-align:start;}
+  :root[data-app-theme] #app .home-v3 .hx-latest-fig>div+div{border-inline-start:0;border-top:1px solid var(--rl-metric-rule);}
+ }
+ /* Empty fields remain required; distinguish their initial surface from entered invalid values. */
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary [data-required-ok="false"]>.rv-unit-input:has(input:placeholder-shown):not(:has(input:focus)){border-color:var(--rl-entry-input-edge)!important;}
+}
+@media(prefers-contrast:more){
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-primary{--rl-manual-required-edge:var(--rl-theme-error-border);}
+ :root[data-app-theme] #app .home-v3 .dashboard-widget:not(.dashboard-widget--hidden) .hx-condition{background:var(--condition-surface);box-shadow:none;}
+}
+
+/* Room for longer, intact values and units within narrow stacked metrics. */
+@container latest-run (max-width:11rem){
+ :root[data-app-theme] #app .home-v3 .hx-latest-fig>div{flex-direction:column;align-items:flex-start}
+}
+:root[data-app-theme] #app .home-v3 .hx-latest-fig small{text-wrap:balance}
+:root[data-app-theme] #app .app-shell>.main-frame>.main-content{
+ scroll-margin-block-end:var(--rl-nav-clearance,0px);
+}
+@media screen and (max-width:800px){
+ :root[data-app-theme] #app .app-shell:has(>.mobile-nav:not([hidden]))>.main-frame>.main-content{
+  padding-bottom:max(100px,calc(var(--rl-nav-clearance,76px) + 16px))!important;
+ }
+}
+
+/* Optional manual recording: satin surfaces, quiet inputs,
+   and a consistent return action. Shared ROF controls also serve GPS records; not home course design.
+   Diagrams, scale, data, disabled/invalid/pending colors remain their owners' responsibility. */
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference){
+ :root[data-app-theme] #app :is(.rv-optional-course,:is(.rv4-manual,.rv4-gps),.gait-v4,.environment-v4,.cx-page,.rv-aux){
+  --rl-optional-surface:radial-gradient(ellipse at 95% 0%,#577b942b,transparent 58%),linear-gradient(145deg,#233f53,#172c3d);
+  --rl-optional-edge:#526d80;--rl-optional-radius:22px;--rl-optional-shadow:0 6px 17px #102b3d28,inset 0 1px 0 #ffffff35;
+  --rl-optional-input:#112b3e;--rl-optional-input-edge:#819eae;--rl-optional-select:#b1e4e5;--rl-optional-select-ink:#142d3a;--rl-optional-select-edge:#79b9c4;--rl-optional-select-glint:#efffff99;
+  --rl-control-radius:13px;--rl-control-rest-shadow:0 1px 2px #142c3a12;
+  --rl-button-quiet-fill:var(--rl-optional-input);--rl-button-quiet-edge:var(--rl-optional-input-edge);
+  --rl-control-choice-bg:linear-gradient(150deg,var(--rl-optional-select-glint),transparent 65%),var(--rl-optional-select);--rl-theme-selected-text:var(--rl-optional-select-ink);--rl-theme-selected-border:var(--rl-optional-select-edge);
+  --rl-control-selected-shadow:0 2px 5px #142c3a36,inset 0 1px 0 #ffffff66;
+ }
+ :root[data-app-theme=light] #app :is(.rv-optional-course,:is(.rv4-manual,.rv4-gps),.gait-v4,.environment-v4,.cx-page,.rv-aux){
+  --rl-optional-surface:radial-gradient(ellipse at 90% 0%,#ffffffd9,transparent 57%),linear-gradient(142deg,#f8fafc,#dce7ef);
+  --rl-optional-edge:#b1c4ce;--rl-optional-shadow:0 6px 17px #102b3d20,inset 0 1px 0 #ffffffbc;
+  --rl-optional-input:#f8fafb;--rl-optional-input-edge:#64818e;--rl-optional-select:#b7e5e1;--rl-optional-select-ink:#143b46;--rl-optional-select-edge:#376f77;--rl-optional-select-glint:#ffffffeb;
+ }
+ :root[data-app-theme] #app .record-v3.rv-optional-course .rv-course-flow>.rv-panel,
+ :root[data-app-theme] #app .record-v3.rv-aux .rv-aux-wrap>.rv-panel{
+  background:var(--rl-optional-surface)!important;border-color:var(--rl-optional-edge)!important;border-radius:var(--rl-optional-radius);box-shadow:var(--rl-optional-shadow)!important;
+ }
+ /* Real editable fields use one material. Preserve ranges, radio inputs,
+    native date/time pickers, focus rings and disabled states. */
+ :root[data-app-theme] #app .main-content :is(.rv-optional-course,:is(.rv4-manual,.rv4-gps),.gait-v4,.environment-v4,.cx-page,.rv-aux) :is(input[type=text],input[type=number],input[type=search],textarea,select):not(:disabled):not([aria-invalid=true]){
+  background:var(--rl-optional-input)!important;border:1px solid var(--rl-optional-input-edge)!important;border-radius:14px;box-shadow:inset 0 1px 3px #152a3b15!important;color:var(--rl-v4-ink)!important;-webkit-text-fill-color:currentColor;
+ }
+ :root[data-app-theme] #app .main-content :is(.gait-v4 .g4-step-input,.gait-v4 .g4-number,.environment-v4 .e4-temperature){
+  background:var(--rl-optional-input)!important;border:1px solid var(--rl-optional-input-edge)!important;border-radius:14px;box-shadow:inset 0 1px 3px #152a3b15!important;
+ }
+ :root[data-app-theme] #app .main-content :is(.gait-v4 .g4-step-input,.gait-v4 .g4-number,.environment-v4 .e4-temperature) input:not(:disabled):not([aria-invalid=true]){
+  background:transparent!important;border:0!important;box-shadow:none!important;min-width:0;font-variant-numeric:tabular-nums;
+ }
+ :root[data-app-theme] #app .main-content :is(.gait-v4 .g4-step-input,.gait-v4 .g4-number,.environment-v4 .e4-temperature):focus-within{outline:3px solid var(--rl-theme-focus);outline-offset:2px}
+ /* Choice role, not weather/ROF meaning. Keep the existing text and aria states. */
+ :root[data-app-theme] #app .main-content :is(.rv-optional-course,:is(.rv4-manual,.rv4-gps),.gait-v4,.environment-v4,.cx-page) :is(.rv-choice,.rv-surface-tile,.g4-chip,.g4-format,.e4-chip,.e4-flag,.cx-tab,.rv4-tabs button)[aria-pressed=true]:not(:disabled),
+ :root[data-app-theme] #app .main-content :is(.rv4-manual,.rv4-gps) .rv4-tabs button[aria-selected=true]{
+  background:var(--rl-control-choice-bg)!important;border-color:var(--rl-optional-select-edge)!important;color:var(--rl-optional-select-ink)!important;-webkit-text-fill-color:currentColor!important;box-shadow:var(--rl-control-selected-shadow)!important;
+ }
+ /* The return moves to a draft, not a save: a subdued blue-teal material,
+    distinct from the coral final review action. Do not change disabled states. */
+ :root[data-app-theme] #app .main-content :is(.rv-optional-course,:is(.rv4-manual,.rv4-gps),.gait-v4,.environment-v4,.cx-page) .rl-record-footer .rl-record-return:not(:disabled):not([aria-disabled=true]):not(.e4-disabled){
+  --rl-button-variant-fill:#21647b;--rl-button-variant-glint:linear-gradient(155deg,#428b9b,#20536f);--rl-button-variant-edge:#32728c;--rl-button-primary-ink:#fff;--rl-button-primary-shadow:0 5px 12px #163b5338,inset 0 1px 0 #ffffff66;--rl-control-radius:17px;--rl-control-primary-height:52px;
+ }
+ :root[data-app-theme] #app .main-content .cx-page .cx-field-title .cx-field-icon{border-radius:12px;box-shadow:inset 0 1px 0 #ffffff50}
+ :root[data-app-theme] #app .main-content .rv-optional-course .rv-section-row{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0;border-top:1px solid var(--rl-optional-edge)!important;padding-inline:0}
+ :root[data-app-theme] #app .main-content .rv-aux .record-extra-section{box-shadow:none!important;border-radius:14px}
+}
+
+/* optional-entry workflows, scoped to manual routes. */
+#app .environment-v4 .e4-grid{grid-template-columns:minmax(0,1fr)!important}
+#app .environment-v4 .e4-note-group{margin-top:18px;padding-top:16px;border-top:1px solid var(--rl-theme-divider);display:grid;gap:8px}
+#app .cx-page .cx-r6-hint{margin:0;font-size:12px;line-height:1.55;color:var(--rl-theme-muted)}
+#app .environment-v4 [data-e4-notice]:empty,#app .cx-page .cx-r6-notice:empty{display:none}
+#app .environment-v4 [data-e4-notice],#app .cx-page .cx-r6-notice{font-size:13px;line-height:1.5;color:var(--rl-theme-text);margin:0;overflow-wrap:anywhere}
+#app .cx-page .cx-stage{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;align-items:center;height:auto!important;min-height:0!important;padding:10px!important;gap:3px!important}
+#app .cx-page .cx-stage .cx-person{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:auto!important;width:min(100%,235px)!important;height:300px!important;grid-row:2!important}
+#app .cx-page .cx-stage .cx-map-svg{width:100%!important;height:300px!important}
+#app .cx-page .cx-stage-caption{position:relative!important;top:auto!important;left:auto!important;grid-row:1!important}
+#app .cx-page .cx-main-card>.cx-field-card{border:0!important;box-shadow:none!important;background:transparent!important;padding:12px 0 0!important;margin-top:6px;border-top:1px solid var(--rl-theme-divider)!important}
+#app .cx-page .cx-toolbar{margin-top:8px}
+#app .cx-page .cx-selected-chip{min-height:44px!important;max-width:100%;white-space:normal;overflow-wrap:break-word}
+#app .cx-page .cx-r6-hint{margin-top:10px}
+#app .rv-optional-course .rv-step-index{display:none!important}
+#app .rv-optional-course .rv-r6-current-hint{display:none}
+#app .rv-optional-course .rv-r6-reuse{margin-top:14px;padding-top:10px;border-top:1px solid var(--rl-theme-divider)}
+#app .rv-optional-course .rv-r6-reuse p,#app .rv-optional-course .rv-commit-label{font-size:12px;line-height:1.5;color:var(--rl-theme-muted)}
+#app .gait-v4 .g4-r6-total{margin:6px 0 10px;font-size:12px;line-height:1.5;color:var(--rl-theme-muted)}
+#app :is(.rv4-manual,.rv4-gps) .rv4-rail-top{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:space-between}
+
+/* secondary body-picker actions are quiet text controls, not filled cards. */
+:root[data-app-theme] #app .main-content .cx-page .cx-toolbar-actions :is(.cx-picker-trigger,.cx-clear){display:inline-flex!important;align-items:center;justify-content:center;gap:4px;width:auto!important;min-width:44px;min-height:44px!important;padding:4px!important;border:1px solid transparent!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;color:var(--rl-theme-action)!important;-webkit-text-fill-color:currentColor!important;font-size:clamp(13px,.82rem,20px)!important;font-weight:650!important;text-decoration:underline;text-underline-offset:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+:root[data-app-theme] #app .main-content .cx-page .cx-toolbar-actions .cx-clear{color:var(--rl-theme-muted)!important}
+:root[data-app-theme] #app .main-content .cx-page .cx-toolbar-actions button:focus-visible{outline:3px solid var(--rl-theme-focus)!important;outline-offset:2px!important}
+@media(forced-colors:active){:root[data-app-theme] #app .main-content .cx-page .cx-toolbar-actions button{color:ButtonText!important;-webkit-text-fill-color:ButtonText!important;border-color:ButtonText!important}}
+
+/* manual optional-entry text and layout. The established theme stays intact.
+   Balance short labels and headings; wrap prose naturally; never transform authored text. */
+#app .main-content :is(.rv-optional-course,:is(.rv4-manual,.rv4-gps),.gait-v4,.environment-v4,.cx-page) :is(h1,h2,h3,.rv-hint,.g4-note,[data-g4-message],.cx-r6-hint,.rv4-rail-top small,.rv4-meta-intro){word-break:normal;overflow-wrap:break-word;text-wrap:pretty}
+#app .main-content :is(.rv-optional-course,:is(.rv4-manual,.rv4-gps),.gait-v4,.environment-v4,.cx-page) :is(h1,h2,h3,.rv-choice,.rv-surface-tile,.g4-chip,.g4-format,.e4-chip,.e4-flag,.cx-picker-option,.cx-selected-chip,.rv4-tabs button){text-wrap:balance;word-break:normal;overflow-wrap:break-word}
+html[lang=ja] #app .main-content :is(.rv-optional-course,:is(.rv4-manual,.rv4-gps),.gait-v4,.environment-v4,.cx-page) :is(h1,h2,h3,.rv-hint,.g4-note,[data-g4-message],.cx-r6-hint,.rv4-rail-top small,.rv4-meta-intro,.cx-picker-option,.cx-selected-chip){word-break:auto-phrase;line-break:strict}
+#app .main-content .rv-optional-course .rv-section-progress[data-rv-r7-progress]{display:grid;gap:3px;padding:9px 12px;line-height:1.5}
+#app .main-content .rv-optional-course .rv-r7-stat{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#app .main-content .rv-optional-course .rv-r7-stat strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+#app .main-content .rv-optional-course .rv-section-row{padding-block:12px!important}
+:root[data-app-theme] #app .main-content .rv-optional-course .rv-section-row-head [data-rv-remove]{background:transparent!important;box-shadow:none!important;border:1px solid transparent!important;min-height:44px!important;min-width:44px!important;padding:4px 8px!important;color:var(--rl-theme-action)!important;-webkit-text-fill-color:currentColor!important;text-decoration:underline;text-underline-offset:3px}
+#app .main-content .rv-optional-course .rv-section-row-head [data-rv-remove]:focus-visible{outline:3px solid var(--rl-theme-focus)!important;outline-offset:2px}
+#app .main-content .rv-optional-course .rv-course-name-inline .rv-field>span{justify-content:space-between}
+#app .main-content .rv-optional-course .rv-course-name-inline .rv-field>span>small{text-wrap:balance;word-break:normal;overflow-wrap:break-word}
+#app .main-content .gait-v4 .g4-r6-total{display:flex;align-items:baseline;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+#app .main-content .gait-v4 .g4-r6-total strong{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:flex-end}
+#app .main-content .gait-v4 .g4-r6-total strong span,#app .main-content .gait-v4 .g4-bar-legend span{white-space:nowrap}
+#app .main-content .gait-v4 .g4-bar-legend{flex-wrap:wrap}
+#app .main-content .gait-v4 [data-g4-message]{display:block}
+#app .main-content .gait-v4 [data-g4-message]+[data-g4-message]{margin-top:6px}
+:root[data-app-theme] #app .main-content :is(.gait-v4,.environment-v4) :is(.g4-step-input,.g4-number,.e4-temperature){display:flex!important;align-items:center;gap:8px;min-width:0;max-width:100%;width:100%}
+:root[data-app-theme] #app .main-content :is(.gait-v4,.environment-v4) :is(.g4-step-input,.g4-number,.e4-temperature)>input{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:100%!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important;padding:10px 0!important;appearance:textfield}
+:root[data-app-theme] #app .main-content :is(.gait-v4,.environment-v4) :is(.g4-step-input,.g4-number,.e4-temperature)>:is(b,small){flex:none;white-space:nowrap}
+#app .main-content .environment-v4 .e4-top{flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px 10px;margin-bottom:12px}
+#app .main-content .environment-v4 .e4-top h2{flex:0 1 auto;min-width:0}
+#app .main-content .environment-v4 .e4-flags{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:8px}
+#app .main-content .cx-page :is(.cx-picker-option,.cx-selected-chip){min-width:0;max-width:100%;line-height:1.45}
+#app .main-content .cx-page .cx-chosen-row{align-items:center;gap:6px}
+#app .main-content .cx-page .cx-picker-option span{flex:none}
+#app .main-content .cx-page .cx-toolbar-actions :is(.cx-picker-trigger,.cx-clear){word-break:normal;overflow-wrap:break-word;text-wrap:balance}
+:root[data-app-theme] #app .main-content :is(.environment-v4,.cx-page) textarea{font-size:1rem!important;line-height:1.6!important;font-weight:500!important;letter-spacing:normal!important;word-break:normal;overflow-wrap:break-word}
+#app .main-content :is(.rv4-manual,.rv4-gps) .rv4-axis{margin:4px 0 0}
+#app .main-content :is(.rv4-manual,.rv4-gps) .rv4-axis-ends{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+#app .main-content :is(.rv4-manual,.rv4-gps) .rv4-axis-ends span{text-wrap:balance;max-width:100%;word-break:normal;overflow-wrap:break-word}
+@media(forced-colors:active){#app .main-content .rv-optional-course .rv-section-row-head [data-rv-remove]{color:ButtonText!important;border-color:ButtonText!important}}
+
+/* Keep the note itself unchanged. Phrase-based wrapping is a progressive enhancement. */
+html[lang=ja] #app .main-content :is(.environment-v4,.cx-page) textarea{word-break:auto-phrase;overflow-wrap:break-word;line-break:strict;text-wrap:pretty}
+#app .main-content :is(.rv4-manual,.rv4-gps) .rv4-anchor-row{height:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 12px}
+#app .main-content :is(.rv4-manual,.rv4-gps) .rv4-anchor{position:relative;left:auto;top:auto;transform:none;width:100%;max-width:100%;min-width:0;justify-content:flex-start}
+#app .main-content :is(.rv4-manual,.rv4-gps) .rv4-anchor>strong,#app .main-content :is(.rv4-manual,.rv4-gps) .rv4-anchor>small{min-height:0;word-break:normal;overflow-wrap:break-word;text-wrap:balance}
+@container rof-scale (max-width:17rem){#app .main-content :is(.rv4-manual,.rv4-gps) .rv4-anchor-row{grid-template-columns:repeat(2,minmax(0,1fr))}#app .main-content :is(.rv4-manual,.rv4-gps) .rv4-anchor:last-child{grid-column:1/-1;justify-self:center;width:calc((100% - 6px)/2)}}
+
+/* Selected values are displayed as complete semantic terms, while the exact stored note remains intact. */
+#app .main-content :is(.environment-v4,.cx-page) .rl-r7-note-selection{display:grid;gap:6px;margin:4px 0 8px;min-width:0}
+#app .main-content :is(.environment-v4,.cx-page) .rl-r7-note-selection[hidden]{display:none!important}
+#app .main-content :is(.environment-v4,.cx-page) .rl-r7-note-label{font-size:.82rem;color:var(--rl-theme-muted);line-height:1.4;text-wrap:balance;word-break:normal}
+#app .main-content .rl-r7-note-terms{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+#app .main-content .rl-r7-note-term{display:inline-block;max-width:100%;padding:4px 8px;border-radius:8px;background:var(--rl-theme-subsurface);color:var(--rl-theme-text);font-size:.88rem;line-height:1.4;white-space:nowrap}
+#app .main-content .cx-page .rl-r7-note-selection{margin:0 0 8px}
+#app .main-content .rv4-gps .rv4-tabs{grid-template-columns:minmax(0,1fr)}
+
+/* A single sliding selection surface with independent accessible tap targets. */
+:root[data-app-theme] #app .main-content .rv-manual .rv-primary>.rv-record-type-slider{position:relative;isolation:isolate;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:999px!important;gap:0;padding:4px!important;touch-action:pan-y}
+:root[data-app-theme] #app .main-content .rv-manual .rv-record-type-slider>.rv-record-type-thumb{position:absolute;top:4px;bottom:4px;left:4px;box-sizing:border-box;width:calc((100% - 8px)/2);transform:translateX(calc(var(--record-slide,0)*100%));border-radius:999px;background:linear-gradient(155deg,var(--rl-entry-select-glint),transparent 70%),var(--rl-entry-select);border:1px solid var(--rl-entry-select-edge);box-shadow:0 3px 7px #142c3a30,inset 0 1px 0 var(--rl-material-rim);transition:transform .22s ease;pointer-events:none;z-index:0}
+:root[data-app-theme] #app .main-content .record-v3.rv-manual .rv-primary>.rv-record-type-slider>.rv-record-type-option{position:relative;z-index:1;min-height:44px;touch-action:pan-y;border-radius:999px!important;appearance:none!important;-webkit-appearance:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:8px 4px!important;outline:0;color:var(--rl-theme-text)!important;-webkit-text-fill-color:currentColor!important;font:inherit;font-size:.85rem;font-weight:790;cursor:pointer;white-space:nowrap}
+:root[data-app-theme] #app .main-content .record-v3.rv-manual .rv-primary>.rv-record-type-slider>.rv-record-type-option[aria-pressed=true]{color:var(--rl-entry-select-ink)!important;-webkit-text-fill-color:currentColor!important;font-weight:850}
+:root[data-app-theme] #app .main-content .rv-record-type-slider[data-dragging]>.rv-record-type-thumb{transition:none}
+@media(prefers-reduced-motion:reduce){#app .rv-record-type-slider>.rv-record-type-thumb{transition:none!important}}
+:root.rl-reduce-motion #app .rv-record-type-slider>.rv-record-type-thumb{transition:none!important}
+@media(forced-colors:active){#app .rv-record-type-slider>.rv-record-type-thumb{background:Highlight!important;border-color:Highlight!important;forced-color-adjust:none}#app .rv-record-type-slider>.rv-record-type-option[aria-pressed=true]{color:HighlightText!important;-webkit-text-fill-color:HighlightText!important}}
+
+/* Record-type labels are hit targets, not individual material buttons. Only the sliding thumb paints a selection. */
+:root[data-app-theme] #app .main-content .record-v3.rv-manual .rv-primary>.rv-record-type-slider>.rv-record-type-option:is(:active,:hover,[aria-pressed=true],[aria-pressed=false]){background:none!important;border:0!important;box-shadow:none!important}
+:root[data-app-theme] #app .main-content .record-v3.rv-manual .rv-primary>.rv-record-type-slider>.rv-record-type-option::before,:root[data-app-theme] #app .main-content .record-v3.rv-manual .rv-primary>.rv-record-type-slider>.rv-record-type-option::after{content:none!important}
+:root[data-app-theme] #app .main-content .record-v3.rv-manual .rv-primary>.rv-record-type-slider>.rv-record-type-option:focus-visible{outline:3px solid var(--rl-theme-focus)!important;outline-offset:-3px!important}
+
+/* The editor's canvas is owned by the
+   actual application shell, not a screenshot wrapper. Keep all cards,
+   typography, editor behavior and shared navigation unchanged. */
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app .app-shell:has(#annotation-editor-root)>.main-frame{
+  background:var(--rl-v4-canvas)!important;
+  color:var(--rl-v4-ink);
+ }
+ :root[data-app-theme] #app .app-shell:has(#annotation-editor-root)>.main-frame>.main-content{
+  background:var(--rl-v4-canvas-wash,none),var(--rl-v4-canvas)!important;
+  color:var(--rl-v4-ink);
+ }
+}
+@media screen{
+ :root[data-app-theme] #app .app-shell:has(#annotation-editor-root)>.main-frame>.main-content{
+  padding-top:0!important;padding-inline:0!important;min-height:100dvh;
+ }
+}
+
+/* Local role palettes. Keep warning, selection,
+   science and completion semantics independent. All previous guides/conditions remain. */
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference){
+ :root[data-app-theme] #app .home-v3 .hx-start-primary[href="#/record"]:not([aria-disabled=true]){
+  --rl-button-variant-fill:#75493f;--rl-button-variant-glint:linear-gradient(155deg,#54333c,#75493f 58%,#895243);--rl-button-variant-edge:#c29580;--rl-button-primary-ink:#fff9ed;
+ }
+ :root[data-app-theme=light] #app .home-v3 .hx-start-primary[href="#/record"]:not([aria-disabled=true]){
+  --rl-button-variant-fill:#f3c3a5;--rl-button-variant-glint:linear-gradient(155deg,#fff3df,#f3c3a5 58%,#e39f89);--rl-button-variant-edge:#9c6252;--rl-button-primary-ink:#56352c;
+ }
+ :root[data-app-theme] #app .record-v3.rv-manual .rv-bottom-actions>[data-open-record-review]:not(:disabled,[aria-disabled=true]){
+  --rl-button-variant-fill:#504773;--rl-button-variant-glint:linear-gradient(151deg,#393450,#504773 58%,#65558a);--rl-button-variant-edge:#a99acb;--rl-button-primary-ink:#fffaff;
+ }
+ :root[data-app-theme=light] #app .record-v3.rv-manual .rv-bottom-actions>[data-open-record-review]:not(:disabled,[aria-disabled=true]){
+  --rl-button-variant-fill:#c9c2ed;--rl-button-variant-glint:linear-gradient(151deg,#ede9ff,#c9c2ed 58%,#afa7db);--rl-button-variant-edge:#7565a1;--rl-button-primary-ink:#39335d;
+ }
+ :root[data-app-theme] #app .rr-page[data-review-source=manual] .rr-foot-actions .rr-save:is([data-manual-run-save],[data-rest-day-save]):not(:disabled,[aria-disabled=true]){
+  --rl-button-variant-fill:#23594f;--rl-button-variant-glint:linear-gradient(155deg,#1a4944,#23594f 58%,#2c6d60);--rl-button-variant-edge:#79c1ae;--rl-button-primary-ink:#f5fff9;
+ }
+ :root[data-app-theme=light] #app .rr-page[data-review-source=manual] .rr-foot-actions .rr-save:is([data-manual-run-save],[data-rest-day-save]):not(:disabled,[aria-disabled=true]){
+  --rl-button-variant-fill:#92d0ba;--rl-button-variant-glint:linear-gradient(155deg,#cdeee1,#92d0ba 58%,#6db9a5);--rl-button-variant-edge:#427e70;--rl-button-primary-ink:#173f36;
+ }
+}
+
+/* Role materials for optional reflection and draft returns. */
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference){
+ :root[data-app-theme="light"] #app .xv2-screen[data-xv2-page="article"] .xv2-reflection [data-v2-open-runfile]:not(:disabled,[aria-disabled=true],[aria-invalid=true],.e4-disabled){background:linear-gradient(155deg,#f9f1e0,#e5d1a5 58%,#d1b77d)!important;color:#594321!important;-webkit-text-fill-color:currentColor!important;border-color:#8a713e!important;box-shadow:0 3px 9px #142c3a26,inset 0 1px 0 #ffffff44!important;}
+ :root[data-app-theme="dark"] #app .xv2-screen[data-xv2-page="article"] .xv2-reflection [data-v2-open-runfile]:not(:disabled,[aria-disabled=true],[aria-invalid=true],.e4-disabled){background:linear-gradient(155deg,#443c33,#5e503a 58%,#6e5c40)!important;color:#fff9e9!important;-webkit-text-fill-color:currentColor!important;border-color:#b7a175!important;box-shadow:0 3px 9px #142c3a26,inset 0 1px 0 #ffffff44!important;}
+ :root[data-app-theme="light"] #app .xv2-screen[data-xv2-page="runfile"] .rfv2-actions [data-rfv2-review]:not(:disabled,[aria-disabled=true],[aria-invalid=true],.e4-disabled){background:linear-gradient(155deg,#ede9ff,#c9c2ed 58%,#afa7db)!important;color:#39335d!important;-webkit-text-fill-color:currentColor!important;border-color:#7565a1!important;box-shadow:0 3px 9px #142c3a26,inset 0 1px 0 #ffffff44!important;}
+ :root[data-app-theme="dark"] #app .xv2-screen[data-xv2-page="runfile"] .rfv2-actions [data-rfv2-review]:not(:disabled,[aria-disabled=true],[aria-invalid=true],.e4-disabled){background:linear-gradient(155deg,#393450,#504773 58%,#65558a)!important;color:#fffaff!important;-webkit-text-fill-color:currentColor!important;border-color:#a99acb!important;box-shadow:0 3px 9px #142c3a26,inset 0 1px 0 #ffffff44!important;}
+ :root[data-app-theme="light"] #app .main-content :is(.rv-optional-course,.rv4-manual,.gait-v4,.environment-v4,.cx-page) .rl-record-footer .rl-record-return:not(:disabled,[aria-disabled=true],[aria-invalid=true],.e4-disabled){background:linear-gradient(155deg,#f6f8fb,#dce5ed 58%,#bccddc)!important;color:#30495d!important;-webkit-text-fill-color:currentColor!important;border-color:#738da5!important;box-shadow:0 3px 9px #142c3a26,inset 0 1px 0 #ffffff44!important;}
+ :root[data-app-theme="dark"] #app .main-content :is(.rv-optional-course,.rv4-manual,.gait-v4,.environment-v4,.cx-page) .rl-record-footer .rl-record-return:not(:disabled,[aria-disabled=true],[aria-invalid=true],.e4-disabled){background:linear-gradient(155deg,#263747,#35495b 58%,#445b70)!important;color:#f3f9fc!important;-webkit-text-fill-color:currentColor!important;border-color:#8ba5b9!important;box-shadow:0 3px 9px #142c3a26,inset 0 1px 0 #ffffff44!important;}
+}
+
+/* Non-guided screens: local finishes, shared role colors and native
+   disclosure feedback. No automatic guide targets or state changes. */
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference){
+ /* Preserve the condition editor's neutral data surfaces and chart colors. */
+ :root[data-app-theme] #app .cj-screen :is(.cj-daily-history,.cj-trend-section,.cj-detail,.cj-context,.cj-saved){
+  background:radial-gradient(ellipse at 98% 0%,var(--cj-tint,transparent),transparent 60%),linear-gradient(160deg,var(--rl-v4-glint),transparent 42%),var(--condition-surface);
+  box-shadow:var(--cj-card-shadow),inset 0 1px 0 var(--rl-v4-glint);
+ }
+ :root[data-app-theme=light] #app .cj-screen .cj-write button[data-cj-save-insight]:not(:disabled,[aria-disabled=true],[aria-invalid=true],.e4-disabled){
+  background:linear-gradient(155deg,#cdeee1,#92d0ba 58%,#6db9a5)!important;color:#173f36!important;-webkit-text-fill-color:currentColor!important;border-color:#427e70!important;box-shadow:0 3px 8px #142c3a20,inset 0 1px 0 #ffffff55!important;
+ }
+ :root[data-app-theme=dark] #app .cj-screen .cj-write button[data-cj-save-insight]:not(:disabled,[aria-disabled=true],[aria-invalid=true],.e4-disabled){
+  background:linear-gradient(155deg,#1a4944,#23594f 58%,#2c6d60)!important;color:#f5fff9!important;-webkit-text-fill-color:currentColor!important;border-color:#79c1ae!important;box-shadow:0 3px 8px #142c3a20,inset 0 1px 0 #ffffff25!important;
+ }
+ /* Milestones: finish the existing summary, never animate earned status. */
+ :root[data-app-theme] #app .home-v3 .hx-dialog.hx-ach-dialog .hx-ach-summary{
+  background:radial-gradient(ellipse at 98% 0%,var(--a1-wash),transparent 48%),linear-gradient(155deg,var(--a1-panel),var(--a1-bg));box-shadow:inset 0 1px 0 var(--rl-v4-glint),0 3px 8px #142c3a12;
+ }
+ /* Consultation: confirm full preview, without embellishing print/export or consent. */
+ :root[data-app-theme=light] #app .cp-app #consultation-root .cp-preview-actions #cp-show-full:not(:disabled,[aria-disabled=true],[aria-invalid=true],.e4-disabled){
+  background:linear-gradient(151deg,#ede9ff,#c9c2ed 58%,#afa7db)!important;color:#39335d!important;-webkit-text-fill-color:currentColor!important;border-color:#7565a1!important;box-shadow:0 3px 8px #142c3a20,inset 0 1px 0 #ffffff55!important;
+ }
+ :root[data-app-theme=dark] #app .cp-app #consultation-root .cp-preview-actions #cp-show-full:not(:disabled,[aria-disabled=true],[aria-invalid=true],.e4-disabled){
+  background:linear-gradient(151deg,#393450,#504773 58%,#65558a)!important;color:#fffaff!important;-webkit-text-fill-color:currentColor!important;border-color:#a99acb!important;box-shadow:0 3px 8px #142c3a20,inset 0 1px 0 #ffffff25!important;
+ }
+ /* Settings: one panel surface, subtle category tint at the header. */
+ :root[data-app-theme] #app .s2-page .s2-panel{
+  background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--tone) 12%,transparent),transparent 48%),linear-gradient(155deg,var(--rl-v4-glint),transparent 38%),var(--rl-v4-surface)!important;
+ }
+ /* Notebook: keep the editor, stored text and form controls untouched. */
+ :root[data-app-theme] #app .xv2-screen[data-xv2-page=runfile] .rfv2-text-section{
+  background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--rf-warm) 14%,transparent),transparent 52%),linear-gradient(155deg,color-mix(in srgb,var(--rf-warm) 8%,var(--rf-paper)),var(--rf-paper) 47%);box-shadow:inset 0 1px 0 var(--rl-v4-glint),0 4px 14px #00000014;
+ }
+}
+/* G-inspired disclosure: existing chevron rotation, not content movement.
+   Only the user-triggered state transition, respecting both motion settings. */
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) and (prefers-contrast:no-preference){
+ :root:not(.rl-reduce-motion)[data-app-theme] #app .s2-page .s2-item:not([data-settings-item=delete])>summary .s2-chevron{transition:transform 160ms ease-out;}
+}
+
+/* Keep form controls in the role contract. */
+@media screen {
+ :root[data-app-theme]{scroll-padding-block-end:var(--rl-rail-room,6rem)}
+ @media(max-width:800px){
+  :root[data-app-theme] #app .app-shell .main-content{scroll-padding-bottom:var(--rl-rail-room,96px)}
+ }
+ #app .rv-manual .rv-manual-grid .rv-bottom-actions{width:100%;margin:0 auto}
+ #app .rv-manual .rv-bottom-actions button{min-height:56px}
+ @media(min-width:801px){
+  #app .rv-manual .rv-manual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}
+  #app .rv-manual .rv-secondary{grid-row:1/3;grid-column:2}
+  #app .rv-manual .rv-bottom-actions{grid-row:2;grid-column:1}
+ }
+ #app .record-v3.rv-method .rv-method-cards>a.rv-method-card.rv-method-gps.is-paused{min-height:82px!important;padding-block:12px}
+ #app .rv-method .is-paused .rv-method-mark{width:40px;height:40px}
+ #app .rr-summary .rr-summary-jump{padding-block:8px 14px}
+ #app .rr-summary-jump button{min-height:46px;width:100%}
+ #app .rv4-page:has([data-rof-v4-selected=false]) .rv4-visible-thumb{visibility:hidden}
+ #app .rv4-page .rv4-axis{margin-block-start:16px;padding-block-start:12px;border-top:1px solid var(--rl-theme-control-border)}
+ #app .rv4-page .rv4-rail-top{display:flex;flex-wrap:wrap;gap:6px}
+ #app .rv4-page .rv4-track{min-height:44px}
+ #app .hx-head:has(.hx-run-date){flex-wrap:wrap}
+ #app .hx-run-date{margin-inline-start:auto;font-size:.875rem;font-weight:650;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+ #app .hx-latest--start .hx-orbit{opacity:.36}
+ #app .hx-latest--start .hx-latest-empty{min-height:0;padding-block:10px}
+ #app .xv2-context-selected .xv2-run-card{gap:5px;padding-block:6px}
+ #app .xv2-context-selected .xv2-run-metrics{padding-block-start:5px}
+ #app .xv2-context.xv2-context-selected{padding:12px;gap:8px}
+ #app .xv2-context-selected .xv2-context-copy{gap:8px}
+ #app .xv2-save-complete .xv2-complete-actions button{min-height:48px}
+ #app .rv-course-library .rv-library-row{min-height:60px}
+ #app .rv-course-library .rv-library-manage-row{align-items:center;gap:10px;overflow-wrap:anywhere}
+ #app :is(.ra-tabs button,.cp-select,.s2-choice-row button,.fu-footer-actions button,.rv-library-delete,.s2-inline-btn){min-height:44px}
+ #app .ra-file-sheet :is(.ra-note,.ra-more-notes),#app .ax-card+.ax-card,#app .rl-record-footer,#app .lc-interaction,#app .cj-detail-head{margin-block-start:16px}
+ #app :is(.ax-footnote,.g4-note,.cp-label,.hx-guide-note,.s2-notice,.ra-note-entry,.cj-panel small,.lc-panel small,.rv4-rail-top small){font-size:.875rem;line-height:1.55;overflow-wrap:anywhere}
+ #app .gd-return a{display:flex;align-items:center;min-height:48px;padding-inline:10px}
+ #app .s2-item .og-jump{margin-top:10px;white-space:normal}
+ #app :is(.s2-choice-row,.ra-tabs,.cj-home-actions,.fu-footer-actions){row-gap:8px}
+}
+@media screen and (forced-colors:none){
+ :root[data-app-theme=light]{--rl-wash:#e5eef6;--rl-top:#fefefd;--rl-shine:#ffffffda;--rl-shadow:#113e541e;--rl-vein:#2d7970;--rl-quiet-red:#933929;--rl-tint:#d7ebe6}
+ :root[data-app-theme=dark]{--rl-wash:#172c3b;--rl-top:#253e51;--rl-shine:#ffffff25;--rl-shadow:#09101966;--rl-vein:#8ad9c2;--rl-quiet-red:#ffb2a7;--rl-tint:#214643}
+ :root[data-app-theme] #app :is(.gps-publication-card,.gd-return,[data-body-detail-source=saved-only],.rv-aux .rv-panel){
+  border:1px solid var(--rl-theme-control-border);border-radius:22px;padding:clamp(16px,4vw,26px);
+  background:radial-gradient(ellipse at right top,var(--rl-tint),transparent 58%),linear-gradient(145deg,var(--rl-top),var(--rl-wash))!important;
+  box-shadow:inset 0 1px var(--rl-shine),0 6px 18px var(--rl-shadow)!important;color:var(--rl-theme-text);line-height:1.65;
+ }
+ :root[data-app-theme] #app :is(.gd-return a,.rv-aux summary){color:var(--rl-vein);font-weight:700}
+ :root[data-app-theme] #app .record-v3.rv-method .rv-method-cards>a.rv-method-card.rv-method-gps.is-paused{
+  background:linear-gradient(150deg,var(--rl-top),var(--rl-wash))!important;
+  border:1px solid var(--rl-theme-control-border)!important;box-shadow:inset 0 1px var(--rl-shine)!important;color:var(--rl-theme-text)!important
+ }
+ :root[data-app-theme] #app .rv-method .rv-method-gps.is-paused:after{opacity:.12}
+ :root[data-app-theme] #app :is(.rv4-description,.ax-posthoc-meta,.ra-note-entry,.e4-note-group,.cj-panel:has([data-cj-note]),.lc-cycle-frame,.g4-note,.og-settings){
+  border-inline-start:3px solid var(--rl-vein);padding-inline-start:12px;overflow-wrap:anywhere
+ }
+ :root[data-app-theme] #app :is(.cx-field-card,.g4-panel-top,.e4-note-group,.ax-card,.s2-panel,.ra-file-sheet,.fu-panel,.lc-panel,.cj-panel){
+  box-shadow:inset 0 1px var(--rl-shine),0 5px 14px var(--rl-shadow)!important
+ }
+ :root[data-app-theme] #app :is(.ra-tabs,.rv4-tabs,.s2-choice-row){
+  border-radius:16px;box-shadow:inset 0 2px 4px var(--rl-shadow),0 1px var(--rl-shine)
+ }
+ @layer rl-control-contract {
+  :root[data-app-theme] #app .rv-course-library .rv-library-manage-row button[data-course-delete]:not(:active){
+   color:var(--rl-quiet-red)!important;-webkit-text-fill-color:currentColor!important;background:transparent!important;box-shadow:none!important;border:1px solid currentColor!important
+  }
+  :root[data-app-theme] #app .xv2-save-complete .xv2-complete-actions button[data-xv2-complete-article]:not(:active){
+   color:var(--rl-theme-text)!important;background:linear-gradient(160deg,var(--rl-top),var(--rl-tint))!important;
+   box-shadow:inset 0 1px var(--rl-shine),0 3px 7px var(--rl-shadow)!important;border-color:var(--rl-vein)!important
+  }
+ }
+}
+
+@media screen {
+ #app .rv4-track:focus-within{outline:2px solid var(--rl-theme-focus);outline-offset:2px;border-radius:10px}
+ #app .rv4-page .rv4-axis .rv4-scale-label{font-weight:750;font-size:1rem}
+ #app .rv4-page .rv4-axis .rv4-track input{cursor:pointer}
+ #app .rv4-page .rv4-axis .rv4-track:hover:before{box-shadow:0 0 0 1px var(--rl-theme-action)}
+ #app .rv4-page:has(.rv4-current.is-empty) .rv4-track:before{outline:1px solid var(--rl-theme-control-border)}
+ #app .cj-panel .cj-controls{row-gap:14px}
+ #app .cj-panel :is(select,textarea),#app .lc-panel [data-lc-set]{min-height:46px;line-height:1.5}
+ #app .cp-select#cp-target{min-height:3rem;font-size:1rem}
+ #app .ax-card strong{overflow-wrap:anywhere}
+}
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app .record-v3.rv-method .rv-method-cards>a.rv-method-card.rv-method-gps.is-paused:before{opacity:.06}
+ :root[data-app-theme] #app .record-v3.rv-aux .rv-aux-wrap>.rv-panel{
+  background:linear-gradient(144deg,var(--rl-top),var(--rl-wash))!important;
+  box-shadow:inset 0 1px var(--rl-shine),0 6px 18px var(--rl-shadow)!important
+ }
+ :root[data-app-theme] #app .app-shell:has(.gd-return) .main-content{background:var(--rl-wash)!important;min-height:100dvh}
+ :root[data-app-theme] #app .s2-page .s2-item .og-settings .og-setting-row small{color:var(--rl-theme-text)!important;opacity:1;font-size:.875rem;line-height:1.5}
+ :root[data-app-theme] #app :is(.cj-panel,.lc-panel,.cx-field-card,.ax-card,.cp-select,.g4-panel-top,.s2-panel,.fu-panel){border-color:color-mix(in srgb,var(--rl-vein) 24%,var(--rl-wash))!important}
+ :root[data-app-theme] #app .rv4-page .rv4-axis .rv4-scale-label{color:var(--rl-vein)}
+}
+
+@media screen {
+ #app .cj-panel [data-cj-jump]{min-height:44px;margin-block:10px 14px;width:100%;font-weight:650}
+ #app .cj-panel .cj-detail-head{scroll-margin-top:16px}
+ #app .cj-panel .cj-detail-head:focus-visible{outline:2px solid var(--rl-theme-focus);outline-offset:4px}
+}
+
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app .cj-panel button[data-cj-jump]{
+  background:linear-gradient(145deg,var(--rl-top),var(--rl-tint))!important;
+  color:var(--rl-vein)!important;border:1px solid var(--rl-vein)!important;
+  border-radius:14px;box-shadow:inset 0 1px var(--rl-shine);line-height:1.5
+ }
+}
+
+@media screen {
+ #app .rl-quiet-return,#app .gd-return a,#app .rv-course button[data-conditions-jump]{
+  display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:46px;
+  margin-block:12px 4px;border:1px solid currentColor;border-radius:14px;padding:8px 12px;
+  font-size:.9375rem;line-height:1.5;font-weight:650;overflow-wrap:anywhere
+ }
+ #app .rv-course-summary h2{scroll-margin-top:20px}
+ #app .rv-course-summary h2:focus-visible{outline:2px solid var(--rl-theme-focus);outline-offset:4px}
+ #app .ra-file-memos{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+ #app .ra-file-memos .ra-memo-group{margin-block:0}
+ #app [data-body-detail-source=saved-only] .rl-reference-limit{padding:12px;line-height:1.65;border-radius:12px}
+}
+@media screen and (forced-colors:none){
+ :root[data-app-theme] #app :is(.rl-quiet-return,.gd-return a,.rv-course button[data-conditions-jump]){
+  color:var(--rl-vein)!important;background:transparent!important;box-shadow:none!important;border-color:var(--rl-vein)!important
+ }
+ :root[data-app-theme] #app .gd-return a:first-of-type{
+  color:var(--rl-theme-text)!important;background:linear-gradient(150deg,var(--rl-top),var(--rl-tint))!important;
+  box-shadow:inset 0 1px var(--rl-shine),0 3px 10px var(--rl-shadow)!important
+ }
+ :root[data-app-theme] #app [data-body-detail-source=saved-only] .rl-reference-limit{
+  background:var(--rl-top);border-inline-start:3px solid var(--rl-vein);color:var(--rl-theme-text)
+ }
+ :root[data-app-theme] #app .ra-unified .ra-file-memos .ra-memo-group{
+  border-inline-start:4px solid var(--rl-source-edge,var(--rl-vein))!important;
+  box-shadow:inset 0 1px var(--rl-shine),0 4px 12px var(--rl-shadow)!important
+ }
+ :root[data-app-theme] #app .ra-memo-original{--rl-source-edge:#6597b4}
+ :root[data-app-theme] #app .ra-memo-later{--rl-source-edge:#a38cb9}
+}
+
+/* Work 09 · orient each task around the record or date it affects. */
+@media screen {
+ :root[data-app-theme] #app{--rl-pearl:linear-gradient(137deg,var(--rl-top) 12%,var(--rl-wash) 72%,var(--rl-tint));--rl-lift:inset 0 1px var(--rl-shine),0 5px 15px var(--rl-shadow)}
+ #app :is(.rl-lesson-key,.rl-more-intro,.rl-output-check,.rl-note-parts,.rl-paths small,.rl-note-day){overflow-wrap:anywhere;line-height:1.55;min-width:0}
+ #app .rl-paths{gap:14px;padding:clamp(14px,4vw,26px)}
+ #app .rl-paths a.rl-route{display:flex;gap:10px;justify-content:space-between;text-align:start;padding:1rem;white-space:normal;height:auto}
+ #app .rl-route small{display:block;font-weight:500;margin-top:.36em;font-size:.92em}
+ #app .rl-route b{font-size:1.45em}
+ #app .rl-route:last-child{--rl-wash:var(--rl-tint)}
+ #app .lc-root .rl-lesson-key,#app .rl-more .rl-more-intro{font-size:.92rem;font-weight:600;padding:.56em .8em;color:var(--rl-theme-text);background:var(--rl-pearl);border-radius:12px;margin:0 0 .75em;border-inline-start:3px solid var(--rl-vein)}
+ #app .atlas-detail .lc-article>h2{line-height:1.4;text-wrap:balance}
+ #app .atlas-detail .atlas-integrated-section>summary{min-height:46px;align-content:center}
+ #app .ax-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:8px}
+ :root[data-app-theme] #app .ax-compare>div{padding:.72em .86em!important;border-radius:12px;background:var(--rl-pearl)!important;border-inline-start:3px solid var(--rl-theme-action);min-width:0;overflow-wrap:anywhere}
+ :root[data-app-theme] #app .ax-compare>div+div{border-inline-start-color:var(--rl-vein);--rl-wash:var(--rl-tint)}
+ #app .ax-compare>div>small{font-weight:750;display:block;margin-bottom:.3em}
+ #app .ax-error{scroll-margin-block:25vh;padding:.7em;border-inline-start:4px solid currentColor}
+ #app .cj-daily-history{border-block-start:3px solid var(--rl-vein)}
+ #app .cj-write .rl-note-day{display:block;color:var(--rl-vein);font-variant-numeric:tabular-nums}
+ #app .cj-controls{background:var(--rl-pearl);padding:.75em;border-radius:14px}
+ #app .cp-preview-top>.rl-output-check{grid-column:1/-1;flex:1 0 100%;box-sizing:border-box;padding:.7em .8em;background:var(--rl-pearl);color:var(--rl-theme-text);border-inline-start:3px solid var(--rl-vein);border-radius:12px}
+ #app .cp-preview-top .rl-output-check>div{margin:0;background:none;padding:0;color:inherit;font-size:.9rem;line-height:1.5}
+ #app .cp-preview-top .rl-output-check .rl-shared-fields{border-top:1px solid var(--rl-theme-control-border);margin-top:.5em;padding-top:.5em;font-weight:600}
+ #app .cp-preview-top .cp-preview-actions{grid-column:1/-1}
+ #app .rv-library-row:has(.rv-course-confirm){background:var(--rl-pearl);border-radius:14px}
+ #app [data-course-confirm-delete]{scroll-margin-block:20px}
+ #app .rl-note-parts:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.4em .55em;padding:.64em .72em;background:var(--rl-pearl);border-radius:12px;font-size:.92rem}
+ #app .rl-note-parts span{color:var(--rl-vein);font-weight:650}
+ #app .rl-more .record-extra-step,.fu-shell .fu-number-card>span:first-child{align-self:start;background:var(--rl-tint);color:var(--rl-theme-text);border-radius:10px;padding:.2em;min-width:1.8em;text-align:center;font-variant-numeric:tabular-nums}
+ .fu-shell .fu-step-count{border-radius:1em;background:var(--rl-tint);padding:.2em .62em;color:var(--rl-theme-text);font-variant-numeric:tabular-nums}
+ .fu-shell .fu-panel>h3{padding-inline-start:.6em;border-inline-start:3px solid var(--rl-vein)}
+ :root[data-app-theme] #app :is(.gd-return,[data-body-detail-source=saved-only]){background:var(--rl-pearl)!important;box-shadow:var(--rl-lift)!important;padding:clamp(15px,4vw,24px);border-radius:19px;gap:14px}
+ #app :is(.gd-return h1,[data-body-detail-source=saved-only] h2){padding-inline-start:.6em;border-inline-start:4px solid var(--rl-vein);line-height:1.4}
+ #app .gd-return .gd-empty{line-height:1.65;overflow-wrap:anywhere}
+ #app .hx-latest .hx-latest-value,#app .hx-latest-fig,#app .rr-summary-head small{font-variant-numeric:tabular-nums}
+ #app .hx-latest .hx-latest-fig{border-radius:15px;box-shadow:inset 0 1px #ffffff4d,0 4px 12px #07182b25}
+ #app .hx-latest .hx-latest-fig>div+div{border-inline-start:1px solid var(--rl-theme-control-border);padding-inline-start:12px}
+ #app .rr-summary .rr-row-state.is-filled{font-weight:650;border-radius:8px;background:var(--rl-tint);padding:.16em .4em;color:var(--rl-vein)}
+ #app .rr-summary .rr-row[data-review-empty=true] .rr-row-state{border-bottom:1px dotted currentColor}
+ #app .rr-summary .rr-summary-jump{display:flex;justify-content:flex-start;background:var(--rl-pearl);border-radius:12px;padding-inline:.56em;margin-block:.45em}
+ #app .rr-save-target{scroll-margin-block:14vh;border-top:3px solid var(--rl-vein)}
+ #app .xv2-context.xv2-context-selected{padding:10px 12px;gap:4px;border-inline-start:3px solid var(--rl-vein)}
+ /* Keep navigation separate from note disclosure, even at phone widths. */
+ #app .xv2-context-selected .xv2-run-card{padding-block:2px;gap:4px}
+ #app .xv2-context-selected .xv2-context-selection{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:100%;margin-inline-start:auto
+ }
+ #app .xv2-context-selected .xv2-context-selection button{
+  display:grid;place-items:center;min-width:3.75rem;padding:6px .7rem;text-align:center
+ }
+ #app .main-content .xv2-screen[data-xv2-page=index] .xv2-context-selected{padding-block:12px;row-gap:4px}
+ #app .xv2-context-selected .xv2-context-copy{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ #app .xv2-context-selected .xv2-context-copy .xv2-run-summary{margin:0}
+ #app .xv2-context-selected .xv2-context-copy .xv2-context-links{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:10px;margin:0
+ }
+ #app .xv2-context-selected .xv2-context-copy .xv2-context-links a{padding:8px 4px;text-wrap:balance}
+ #app .xv2-context-selected .xv2-context-copy .xv2-context-links a::after{display:none}
+ #app .xv2-context-selected .xv2-context-copy [data-xv2-runfile-list]{
+  margin:0;min-height:44px;width:100%;padding:10px 14px;border:1px solid var(--inquiry-summary-rule);
+  border-radius:12px!important;background:var(--inquiry-summary-action)!important
+ }
+ #app .xv2-context-selected .xv2-context-copy [data-xv2-runfile-list][aria-expanded=true]{border-color:currentColor}
+ @layer rl-control-contract{
+  :root[data-app-theme] #app .rl-paths a.btn.rl-route:not(:active),:root[data-app-theme] #app .cj-daily-history+[data-cj-jump]:not(:active){background:var(--rl-pearl)!important;color:var(--rl-theme-text)!important;box-shadow:var(--rl-lift)!important;border-inline-start:4px solid var(--rl-vein)!important;height:auto!important}
+ }
+}
+@media print{.rl-output-check{display:none!important}}
+
+
+@media screen{
+ #app .dashboard-edit-toolbar .dashboard-edit-buttons{display:flex;flex-wrap:wrap;gap:.65rem}
+ #app .dashboard-edit-buttons button{flex:1 1 8rem}
+ #app .widget-edit-actions [data-widget-action=toggle]{margin-inline-end:6px}
+ #app .widget-edit-actions [data-widget-action=size]{border-block-start:1px solid var(--rl-theme-control-border)}
+ #app .hx-latest:not(.hx-latest--start) .h8-metrics{background:var(--rl-pearl)!important;color:var(--rl-theme-text)!important}
+ #app .rr-summary .rr-row{min-height:54px}
+ #app .rr-row-state.is-filled{line-height:1.35}
+ #app .rl-paths a.rl-route:first-of-type{--rl-vein:var(--rl-theme-action)}
+ #app .rl-paths a.rl-route:last-of-type{--rl-wash:var(--rl-tint)}
+ #app .rl-paths a.rl-route span{min-width:0}
+ #app .rl-paths a.rl-route small{white-space:normal}
+ #app .xv2-context-selected .xv2-context-copy .xv2-context-links a{min-width:0;overflow-wrap:anywhere;white-space:normal;min-height:44px}
+}
+/* Separate the reusable course name and the choices for this activity. */
+@media screen{
+ :root[data-app-theme] #app .rv-course:not(.rv-optional-course) .rv-course-setup .rv-course-name-inline{margin-top:.55rem;border-top:1px solid var(--rl-theme-control-border);padding-top:.75rem}
+ :root[data-app-theme] #app .rv-course:not(.rv-optional-course) .rv-course-setup [data-rv-course-count]{border-radius:9px;padding:.3em .6em;background:var(--rl-tint);color:var(--rl-theme-text);font-variant-numeric:tabular-nums}
+ :root[data-app-theme] #app .rv-course:not(.rv-optional-course) .rv-course-setup .rv-inline-preset-tools{padding:7px;background:var(--rl-pearl);border-radius:14px}
+ :root[data-app-theme] #app .rv-course:not(.rv-optional-course) .rv-course-step .rv-step-index{font-variant-numeric:tabular-nums;color:var(--rl-vein);background:var(--rl-tint)}
+ :root[data-app-theme] #app .cx-main-card .cx-toolbar{margin-top:10px;padding:10px 12px;background:var(--rl-pearl);border:1px solid var(--rl-theme-control-border);border-radius:15px;box-shadow:inset 0 1px var(--rl-shine)}
+ :root[data-app-theme] #app .cx-chosen-head .cx-chosen-count{font-variant-numeric:tabular-nums;padding:.15em .55em;background:var(--rl-tint);color:var(--rl-theme-text);border-radius:.6em}
+ #app .cx-page .cx-toolbar-actions{display:flex;flex-wrap:wrap;gap:6px}
+ #app .cx-page .cx-toolbar-actions .cx-picker-trigger{min-height:44px;padding-inline:8px;border-radius:10px;white-space:normal;overflow-wrap:anywhere}
+ #app .cx-page .cx-picker-trigger[aria-expanded=true]{box-shadow:inset 0 -2px var(--rl-vein)}
+ #app .cx-page .cx-toolbar .cx-no-selection{font-size:.92rem;line-height:1.5}
+ @layer rl-control-contract{
+  :root[data-app-theme] #app .cx-main-card .cx-toolbar .cx-picker-trigger:not(:active){border:1px solid var(--rl-vein)!important;background:var(--rl-top)!important;color:var(--rl-vein)!important}
+  :root[data-app-theme] #app .rv-course:not(.rv-optional-course) .rv-course-setup .rv-course-picker:not(:active){box-shadow:var(--rl-lift)!important;border-inline-start:4px solid var(--rl-vein)!important;background:var(--rl-pearl)!important;color:var(--rl-theme-text)!important}
+ }
+}
+@media screen{
+ @layer rl-control-contract{
+ :root[data-app-theme] #app .rv-course-library .rv-library-manage-row button.rv-delete-review[data-course-delete]:not(:active){border:1px solid transparent!important;text-decoration:underline;text-underline-offset:.24em;min-height:44px!important;color:var(--rl-theme-text)!important}
+ :root[data-app-theme] #app .rv-course-library .rv-library-manage-row button.rv-delete-review[data-course-delete]:focus-visible{outline:2px solid var(--rl-theme-focus);outline-offset:-2px}
+ }
+}
+
+@media screen {
+ #app .rl-window time{display:inline-block}
+ #app .rl-recover{margin:clamp(16px,5vh,64px) auto;max-width:min(38rem,calc(100% - 24px));box-sizing:border-box;display:grid;gap:1rem}
+ #app .rl-recover [role=alert]{padding:.9rem;border-radius:14px;background:var(--rl-wash);color:var(--rl-theme-text);line-height:1.6}
+ #app .rl-recover [role=alert] p{margin:.4em 0 0;color:inherit}
+ #app .cj-empty .rl-window{display:block;font-variant-numeric:tabular-nums;font-weight:700;color:var(--rl-vein);margin-bottom:.4rem}
+ #app .cj-controls .rl-idle-filter{display:none}
+ #app .cp-preview-top>.rl-output-check{padding:.48rem .7rem}
+ #app .cp-preview-top .rl-output-check .rl-shared-fields{padding-top:.3rem;margin-top:.3rem}
+ #app .cp-preview-top .rl-output-check>div{line-height:1.4}
+ #app .record-v3.rv-course .rv-library-list .rv-course-confirm button{align-self:stretch;min-height:44px;scroll-margin-block:5px}
+ #app .record-v3.rv-course .rv-library-list .rv-course-confirm{align-items:stretch}
+ :lang(en) .gait-v4 :is(.g4-format,.g4-chip){text-wrap:balance}
+ @media(max-width:22rem){
+  :lang(en) .gait-v4 .g4-choice{grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr))!important}
+ }
+}
+
+/* Paused measurement only. Leave shared button colors and focus intact. */
+@media screen and (forced-colors:none) {
+ :root[data-app-theme] #app [data-gps-publication]>.gps-publication-card:not(.gps-recovery){
+  padding:clamp(18px,5vw,26px);gap:16px;background:var(--rl-pearl)!important;
+ }
+ :root[data-app-theme] #app [data-gps-publication] #gps-publication-title{
+  padding-inline-start:.65em;border-inline-start:4px solid var(--rl-vein);text-wrap:balance;
+ }
+ :root[data-app-theme] #app [data-gps-publication] .gps-publication-note{font-size:1rem;line-height:1.55}
+ :root[data-app-theme] #app .gd-return:not(.ax-page) .gd-empty[role=status]{
+  background:transparent!important;border:0!important;padding:0!important;margin:.65rem 0 1rem;
+ }
+ :root[data-app-theme] #app .gd-return:not(.ax-page) .gd-empty[role=status]+a[href="#/history"]:not(:active){
+  min-height:50px;font-weight:750;border-inline-start-width:5px!important;
+  background:linear-gradient(110deg,#123545,#1d424e)!important;
+ }
+ :root[data-app-theme=light] #app .gd-return:not(.ax-page) .gd-empty[role=status]+a[href="#/history"]:not(:active){
+  background:linear-gradient(110deg,#e7f8f6,#d0ede6)!important;
+ }
+}
+
+/* One shared coordinate system for the five examples and 0–10 ruler.
+ * Equal cells put example centers at 10/30/50/70/90% of the inner width.
+ * The native range has 14px endpoint insets, so its track and ticks share those centers.
+ * At exceptionally narrow widths scroll the examples AND the ruler together, never reflow into rows. */
+:root[data-app-theme] #app .main-content .rv4-page .rv4-aligned-scroll{min-width:0;max-width:100%;overflow-x:auto;padding-block:4px 8px;scrollbar-width:thin}
+:root[data-app-theme] #app .main-content .rv4-page .rv4-aligned-scroll:focus-visible{outline:2px solid var(--rl-theme-focus);outline-offset:2px;border-radius:8px}
+:root[data-app-theme] #app .main-content .rv4-page .rv4-aligned-inner{width:100%;min-width:240px;box-sizing:border-box}
+:root[data-app-theme] #app .main-content .rv4-page .rv4-aligned-inner .rv4-anchor-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;height:auto;margin:0 0 8px;align-items:stretch}
+:root[data-app-theme] #app .main-content .rv4-page .rv4-aligned-inner .rv4-anchor{grid-column:auto;position:relative;left:auto;top:auto;transform:none;justify-self:center;width:calc(100% - 4px);max-width:100%;min-width:44px;min-height:44px;box-sizing:border-box;padding:6px 2px;justify-content:flex-start}
+:root[data-app-theme] #app .main-content .rv4-page .rv4-aligned-inner .rv4-anchor>strong{min-width:0;max-width:100%;min-height:0;white-space:nowrap;font-size:clamp(12px,.74rem,20px);line-height:1.3;letter-spacing:normal;text-align:center}
+:root[data-app-theme] #app .main-content .rv4-page .rv4-aligned-inner .rv4-picture{width:min(100%,72px);max-width:100%;padding:2px}
+:root[data-app-theme] #app .main-content .rv4-page .rv4-aligned-inner .rv4-axis{box-sizing:border-box;width:auto;margin-inline:0;padding-inline:0}
+:root[data-app-theme] #app .main-content .rv4-page .rv4-aligned-inner .rv4-track{width:auto;margin-inline:calc(10% - 14px);padding-inline:0}
+:root[data-app-theme] #app .main-content .rv4-page .rv4-aligned-inner .rv4-ticks{width:auto;margin-inline:10%}
