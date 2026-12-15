@@ -1,0 +1,59 @@
+/**
+ * Exploration read contract, intentionally decoupled from app stores.
+ * No writes, no sample fallback, no scientific estimate, no synthetic join across calendars.
+ * Inputs must be supplied by the calling authority after provenance checks.
+ */
+const filled=v=>v!==null&&v!==undefined&&String(v).trim()!=='';
+const pct=v=>filled(v)&&/^\d+(?:\.\d+)?$/.test(String(v).trim())&&Number(v)>=0&&Number(v)<=100?Number(v):null;
+const validISO=v=>{
+ if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
+ const d=new Date(v+'T12:00:00Z');return Number.isFinite(d.valueOf())&&d.toISOString().slice(0,10)===v;
+};
+const res=(status,details={})=>Object.freeze({status,...details});
+export function readCourseDraft(draft){
+ if(!draft||typeof draft!=="object")return res('absent',{reason:'コース入力なし'});
+ if(draft.gradeMode==='FLAT')return res('complete',{source:'unsaved-draft',mode:'flat',shares:{up:0,down:0,flat:100},reason:'入力で「ほぼ平坦」を選択。厳密な平坦度測定ではありません'});
+ if(draft.gradeMode==='SUMMARY'){
+  const up=pct(draft.upPercent),down=pct(draft.downPercent);
+  if(up===null||down===null)return res('incomplete',{reason:'割合に未入力または範囲外の項目があります'});
+  if(up+down>100)return res('invalid',{reason:'上り・下りの割合の合計が100％を超えています'});
+  const flat=Math.round((100-up-down)*100)/100;
+  return res('complete',{source:'unsaved-draft',mode:'summary',shares:{up,down,flat},reason:'同じ全コースの割合として入力された上り・下り。残りは入力仕様上の平坦として整理'});
+ }
+ if(draft.gradeMode==='SECTIONS'){
+  const sections=[];
+  for(let i=0;i<5;i++){
+   const text=draft['sectionShare'+i];if(!filled(text))continue;
+   const share=pct(text),direction=draft['sectionDirection'+i];
+   if(share===null||!['UPHILL','DOWNHILL','FLAT'].includes(direction))return res('invalid',{reason:'区間の割合・方向が不正です'});
+   sections.push({share,direction});
+  }
+  if(!sections.length)return res('incomplete',{reason:'区間が未入力です'});
+  const sum=sections.reduce((n,x)=>n+x.share,0);
+  if(Math.abs(sum-100)>0.001)return res('incomplete',{reason:'区間の合計が100％ではありません'});
+  const sumOf=direction=>Math.round(sections.reduce((n,x)=>n+(x.direction===direction?x.share:0),0)*100)/100;
+  return res('complete',{source:'unsaved-draft',mode:'sections',shares:{up:sumOf('UPHILL'),down:sumOf('DOWNHILL'),flat:sumOf('FLAT')},reason:'入力された最大5区間の比率を集計。GPS標高断面ではありません'});
+ }
+ return res('absent',{reason:'坂道について確定できる入力がありません'});
+}
+export function readLifeEntries(conditionResult){
+ if(!conditionResult||conditionResult.canSave!==true||!Array.isArray(conditionResult.entries))return res('unavailable',{reason:conditionResult?.reason||'保存された生活記録を確認できません'});
+ const records=[];const seen=new Set();
+ for(const entry of conditionResult.entries){
+  if(!entry||!validISO(entry.date)||seen.has(entry.date)||(entry.sleepMinutes!==null&&(!Number.isInteger(entry.sleepMinutes)||entry.sleepMinutes<0||entry.sleepMinutes>1440)))return res('invalid',{reason:'日付または睡眠データに矛盾があります'});
+  seen.add(entry.date);
+  const source=entry.sleepMinutes===null?'not-recorded':entry.sleepSource==='clock'?'time-in-bed':entry.sleepSource==='duration'?'self-reported':'legacy-unknown';
+  const m=source==='legacy-unknown'&&entry.sleepMinutes===0?null:entry.sleepMinutes;
+  if(['time-in-bed','self-reported'].includes(source)&&(m===null||m<=0||m>=1440))return res('invalid',{reason:'睡眠・就床時間が不正です'});
+  records.push(Object.freeze({date:entry.date,minutes:m,source,feeling:typeof entry.feeling==='string'?entry.feeling:'',runStatus:'not-connected'}));
+ }
+ return res('complete',{source:'saved-life-records',records:records.sort((a,b)=>a.date.localeCompare(b.date)),reason:'端末内に保存した生活記録だけを扱います。走行記録との対応関係は判断しません'});
+}
+export function compareLifeDays(data,a,b){
+ if(data?.status!=='complete')return res('unavailable',{reason:'比較できる生活記録がありません'});
+ const first=data.records.find(x=>x.date===a),second=data.records.find(x=>x.date===b);
+ if(!first||!second)return res('incomplete',{reason:'両方の日付の記録がありません'});
+ if(first.source!==second.source)return res('incompatible',{reason:'申告した睡眠時間と就寝〜起床の経過時間は同じ測定量として比較しません'});
+ if(first.source==='legacy-unknown'||first.source==='not-recorded'||first.minutes===null||second.minutes===null)return res('incompatible',{reason:'測定方法または値が確認できないため比較しません'});
+ return res('complete',{minutesDelta:second.minutes-first.minutes,source:first.source,reason:'同一方法で記録された時間の記述的な差。原因を示しません'});
+}

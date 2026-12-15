@@ -1,0 +1,638 @@
+.xc-root{--base:#0c2634;--card:#153744;--line:#385c6b;--ink:#edf6fa;--muted:#b4cdd6;--accent:#9ce0da;color:var(--ink);font:1rem/1.6 system-ui,sans-serif;min-width:0;max-width:1150px;margin:0 auto;padding:1rem;background:var(--base);overflow-wrap:anywhere}.xc-root *{box-sizing:border-box}.xc-root h1,.xc-root h2,.xc-root h3,.xc-root p{margin:0}.xc-root h1{font-size:1.65rem;line-height:1.2}.xc-root h2{font-size:1.42rem;line-height:1.35}.xc-root h3{font-size:1.07rem;line-height:1.45}.xc-root p{line-height:1.6}.xc-root a{color:#ace8e3;text-decoration:underline;text-underline-offset:.18em}.xc-root button,.xc-root textarea{font:inherit;color:inherit}.xc-root button{min-height:44px;min-width:0;border:1px solid var(--line);border-radius:12px;background:#1c4251;padding:.55rem .75rem;text-align:left;cursor:pointer;white-space:normal;overflow-wrap:anywhere;line-height:1.35}.xc-root button:hover{border-color:#b4e5e2}.xc-root button[aria-pressed=true],.xc-root button[aria-current=true]{background:#9ce0da;color:#0b2634;border-color:#c5f2ef;font-weight:650}.xc-root button:disabled{opacity:.65;cursor:not-allowed}.xc-root :focus-visible{outline:3px solid #f5d395;outline-offset:2px}.xc-root summary{cursor:pointer;padding:.55rem 0;min-height:44px;color:#c7e3e9;font-weight:600}.xc-root textarea{resize:vertical;min-width:0;width:100%;padding:.65rem;background:#0e2935;border:1px solid #547684;border-radius:10px;line-height:1.5}@media (max-width:800px), print{@media(max-width:760px){.xc-root{padding:.75rem}}}@media screen and (min-width:801px){@container content-pane (min-width:0px){.xc-root{padding:.75rem}}}@media (max-width:800px), print{@media(max-width:370px){}}@media (max-width:800px), print{@media(min-width:1100px){}}@media(prefers-reduced-motion:reduce){.xc-root *{scroll-behavior:auto!important}}
+.xc-slope-result{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap;padding:.45rem 0;border-bottom:1px solid #40616f}.xc-slope-result b{color:#aee8e1;font-size:1rem}
+@media (max-width:800px), print{@media(max-width:1000px){}}@media screen and (min-width:801px){@container content-pane (min-width:0px){}}@media (max-width:800px), print{@media(max-width:370px){}}
+
+/* Integrated dialogs use the same palette; text belongs to the current inquiry. */
+.inquiry-dialog{width:min(calc(94 * var(--content-unit, 1vw)),600px);max-height:85dvh;border:1px solid #426270;border-radius:16px;background:#102f3d;color:#edf6fa;padding:1rem;overflow:auto;overflow-wrap:anywhere;box-sizing:border-box;font:inherit}.inquiry-dialog::backdrop{background:#051923bd}.inquiry-dialog header{display:flex;align-items:center;justify-content:space-between;gap:1rem}.inquiry-dialog h2{margin:0;font-size:1.3rem}.inquiry-dialog-body{display:grid;gap:.7rem}.inquiry-dialog article{border:1px solid #426270;border-radius:10px;padding:.7rem}.inquiry-dialog button,.inquiry-return{min-height:44px;white-space:normal;overflow-wrap:anywhere;padding:.6rem .8rem;border:1px solid #426270;background:#214957;color:#f3f9fa;border-radius:10px;font:inherit}.inquiry-dialog textarea,.inquiry-dialog input{box-sizing:border-box;max-width:100%;width:100%;padding:.6rem;background:#0b2634;color:#edf6fa;border:1px solid #61828e;font:inherit;min-height:44px}.inquiry-dialog button:focus-visible,.inquiry-return:focus-visible{outline:3px solid #f5d395;outline-offset:2px}.inquiry-dialog [data-confirm]{background:#9ce0da;color:#0b2634}.inquiry-dialog [data-inquiry-status]{margin:0;min-height:1.4em}.inquiry-return{margin:.4rem 0 1rem}
+
+.inquiry-dialog select{max-width:100%;min-height:44px;background:#0b2634;color:#edf6fa;border:1px solid #61828e;font:inherit;padding:.5rem}
+
+/* Header help remains in the upper-right position at large text sizes. */
+
+/* At 200% text the application shell and panel consume additional space. */
+@media (max-width:800px), print{@media(max-width:400px){}}
+
+/* Scoped specificity wins over the common help width, including text zoom. */
+
+/* Current inquiry shell palette and navigation (formerly separate old view stylesheet). */
+.app-shell:has(.inquiry-page){background:#061725;color:#ecf8fb}
+.app-shell:has(.inquiry-page) .topbar{display:none}
+.app-shell:has(.inquiry-page) .main-frame{min-height:100vh;background:radial-gradient(ellipse at 81% 0%,#15556b33,transparent 42%),#061725}
+.app-shell:has(.inquiry-page) .main-content{max-width:none;width:100%;background:transparent;padding:22px clamp(14px,calc(3 * var(--content-unit, 1vw)),46px) 82px}
+.app-shell:has(.inquiry-page) .sidebar{background:#081d2b;border-right:1px solid #2e5263}
+.app-shell:has(.inquiry-page) .side-link{color:#b5d1dd}
+.app-shell:has(.inquiry-page) .side-link.is-active{background:#174353;color:#55dce3}
+.app-shell:has(.inquiry-page) .mobile-nav{background:#0c1d2bef;border-top:1px solid #2e5263}
+.app-shell:has(.inquiry-page) .mobile-link{color:#b9d0db}
+.app-shell:has(.inquiry-page) .mobile-link.is-active{color:#59e4df;background:#174353}
+.app-shell:has(.inquiry-page) .main-content{min-width:0}
+.app-shell:has(.inquiry-page) .main-content{grid-template-columns:minmax(0,1fr)}
+
+/* the selected question precedes its record context in topic view. */
+
+/* scale the two-column decision with the actual available text space.
+   Each track needs nine root-em units; below that, place the diagram above
+   the full-width region controls instead of forcing one-glyph lines. */
+
+/* Only the content scrolls. The dialog title and close action remain
+   visible, even when a long note, list or status needs scrolling. */
+.inquiry-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr);gap:.5rem;max-height:min(85dvh,calc(100dvh - 24px));max-width:calc(calc(100 * var(--content-unit, 1vw)) - 16px);padding:clamp(10px,calc(3 * var(--content-unit, 1vw)),16px);overflow:hidden}
+.inquiry-dialog header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.4rem;min-width:0}
+.inquiry-dialog h2{min-width:0;line-height:1.25;overflow-wrap:break-word}
+.inquiry-dialog header [data-close]{width:44px;min-width:44px;height:44px;padding:0;display:grid;place-items:center}
+.inquiry-dialog-body{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;align-content:start;padding:4px;scroll-padding:4px}
+.inquiry-dialog-body>*{min-width:0;max-width:100%}
+.inquiry-dialog-body [data-inquiry-status]:empty{min-height:0;margin:0}
+
+/* Preserve the mobile input minimum without capping the user's text scale.
+   Compact horizontal padding gives long region labels the available width. */
+
+.xc-root :is(input[type],textarea,select),.inquiry-dialog :is(input[type],textarea,select){font-size:max(16px,1rem)!important}
+
+/* Atlas uses the application dark palette. */
+:is(.xc-root,.lc-root){
+ --atlas-base:#0c2634;--atlas-card:#153443;--atlas-subpanel:#10303e;
+ --atlas-ink:#f1f9fc;--atlas-muted:#bfd7df;--atlas-accent:#9ce0da;
+ --atlas-line:#68818c;--atlas-control-line:#789ba8;--atlas-accent-line:#83d5df;
+ --atlas-action:var(--rl-button-bright,#39cfd0);--atlas-on-action:var(--rl-button-bright-text,#052939);
+ --atlas-warm:#f7d9ae;--atlas-warm-bg:#392e27;--atlas-track:#203f4c;
+ --atlas-texture:linear-gradient(135deg,#ffffff0b,transparent 45%,#06101825),repeating-radial-gradient(ellipse at 115% 5%,transparent 0 19px,#ffffff08 20px 21px,transparent 22px 37px);
+ --atlas-depth:inset 0 1px 0 #ffffff2b,inset 0 -1px 0 #0003,0 8px 22px #0003;
+ color-scheme:dark;
+}
+
+.atlas-tools{display:grid;gap:8px;padding:0 0 12px;border-bottom:1px solid var(--atlas-line);margin:0 0 18px;min-width:0}.atlas-search-label{font-size:.9rem;font-weight:600;color:var(--atlas-muted)}.atlas-search{display:flex;gap:6px;min-width:0}.atlas-filter{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;min-width:0;font-size:.9rem}.atlas-filter label{font-weight:600;color:var(--atlas-muted)}.atlas-count{margin-left:auto;color:var(--atlas-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.atlas-related{margin:4px 0 14px}.atlas-related[hidden]{display:none}.atlas-related h2{font-size:1.3rem!important;margin-bottom:4px!important}.atlas-subtext{font-size:.86rem;margin-bottom:8px!important}
+.atlas-thumb{width:100%;height:auto;display:block;align-self:center}
+@container (min-width:42rem){.atlas-tools{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center}.atlas-search-label{grid-column:1/-1}}
+@container (max-width:16rem){.atlas-thumb{max-width:90px;grid-column:1/-1}.atlas-search{flex-wrap:wrap}.atlas-filter select{flex-basis:100%}}
+
+.atlas-learning-feature{background:var(--atlas-subpanel);border:1px solid var(--atlas-line);border-radius:10px;padding:12px;margin:0 0 20px;min-width:0}.atlas-learning-feature[hidden]{display:none}.atlas-learning-feature h2{font-size:1.15rem!important;margin:0 0 4px!important}
+@container (max-width:16rem){}
+
+/* Local paper surfaces; contrast is explicitly set, not inherited from the dark lesson cards. */
+
+.xc-root.atlas-detail,.lc-root.atlas-detail{--base:var(--atlas-base);--ink:var(--atlas-ink);--muted:var(--atlas-muted);--line:var(--atlas-line);--card:var(--atlas-card);--accent:var(--atlas-accent);background:var(--base);color:var(--ink);border-radius:12px;max-width:1100px;container-type:inline-size}.atlas-detail .lc-small,.atlas-detail .lc-caption,.atlas-detail .atlas-subtext{color:var(--atlas-muted)}.atlas-detail a{color:var(--atlas-accent)}.atlas-detail .lc-panel{background:var(--atlas-card);border-color:var(--atlas-line);box-shadow:none;border-radius:9px}.atlas-detail .lc-panel h3{color:var(--atlas-ink)}.atlas-detail .lc-limit{color:var(--atlas-muted);background:var(--atlas-subpanel);border-color:var(--atlas-accent-line)}.atlas-detail .xc-slope-result b{color:var(--atlas-muted)}.atlas-detail .xc-slope-result{border-color:var(--atlas-line)}.atlas-detail .xc-root button,.atlas-detail button{color:var(--atlas-ink);background:var(--atlas-base);border:1px solid var(--atlas-control-line)}.atlas-detail button[aria-pressed=true]{color:var(--atlas-on-action);background:var(--atlas-action);border-color:var(--atlas-accent)}.atlas-detail textarea{background:var(--atlas-card);color:var(--atlas-ink);border-color:var(--atlas-control-line)}.atlas-detail .rl-screen-help p{background:#102e3a;color:var(--atlas-ink)}.atlas-detail .rl-screen-help summary{color:var(--atlas-ink)}.atlas-figure{background:var(--atlas-card);border:1px solid var(--atlas-line);border-radius:10px;padding:14px;margin:0;min-width:0;display:grid;gap:10px}.atlas-figure svg{display:block;width:100%;height:auto;max-width:580px;margin:0 auto}.atlas-figure h3{font-size:1.18rem;color:var(--atlas-ink)}.atlas-figure-kind{font-size:.83rem!important;color:var(--atlas-accent)!important;font-weight:650}.atlas-figure figcaption,.atlas-figcaption{font-size:.9rem;color:var(--atlas-muted);line-height:1.5}.atlas-figure hr{border:0;border-top:1px solid var(--atlas-line);width:100%}.atlas-share-0{background:#ce9f64}.atlas-share-1{background:#87aaba}.atlas-share-2{background:#83ad92}.atlas-source-link[hidden]{display:none!important}.atlas-detail .atlas-source-link{color:var(--atlas-accent);background:transparent;border:0;text-decoration:underline}.atlas-chart-pickers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.atlas-chart-picker{display:grid;gap:4px;font-size:.88rem;font-weight:600;min-width:0}.atlas-chart-picker select{min-height:44px;max-width:100%;min-width:0;background:var(--atlas-card);color:var(--atlas-ink);font:inherit;border:1px solid var(--atlas-control-line);border-radius:8px;padding:6px}.atlas-study-chart .lc-bars{background:var(--atlas-base);padding:5px;border-radius:7px;gap:4px}.atlas-detail .atlas-study-chart button.lc-bar-row{display:grid;grid-template-columns:3.1rem minmax(12px,1fr) minmax(3.1rem,auto);align-items:center;width:100%;padding:8px 6px;gap:6px;text-align:left;color:var(--atlas-ink);background:var(--atlas-card);border:1px solid var(--atlas-line);border-radius:6px}.atlas-detail .atlas-study-chart button.lc-bar-row[data-selected=true]{background:var(--atlas-subpanel);border-color:var(--atlas-accent);color:var(--atlas-ink)}.atlas-detail .lc-track{background:var(--atlas-track)}.atlas-detail .lc-track>span{background:#7898aa}.atlas-detail .lc-bar-row[data-selected=true] .lc-track>span{background:var(--atlas-action)}.atlas-detail .lc-diverge::after{background:var(--atlas-muted)}.atlas-chart-summary{font-size:1.2rem;font-weight:700;color:var(--atlas-accent)}.atlas-chart-summary span{display:block;font-size:.85rem;color:var(--atlas-muted);font-weight:500;overflow-wrap:anywhere}.atlas-detail table{border-collapse:collapse;width:100%;table-layout:fixed;color:var(--atlas-ink);font-size:.9rem}.atlas-detail table td,.atlas-detail table th{padding:6px;border:1px solid var(--atlas-line);overflow-wrap:anywhere}.atlas-detail .lc-interaction{background:transparent}.atlas-detail [data-atlas-slope-table]{min-width:0;overflow-wrap:anywhere}.atlas-detail .lc-panel [data-feedback][hidden]{display:none!important}
+@container(max-width:18rem){.atlas-chart-pickers{grid-template-columns:minmax(0,1fr)}.atlas-detail .atlas-study-chart button.lc-bar-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.atlas-detail .atlas-study-chart .lc-track{grid-column:1/-1;grid-row:2}.atlas-detail .atlas-study-chart strong{grid-column:2;grid-row:1}}
+
+@container(max-width:18rem){}
+/* Atlas semantic figures — data, comparison and observation are distinguished by labels, not colour alone. */
+.atlas-equation{display:block;background:var(--atlas-subpanel);color:var(--atlas-accent);text-align:center;padding:.7rem;border-radius:7px;font-weight:650;line-height:1.45;overflow-wrap:anywhere}.atlas-pace-case{display:grid;gap:.4rem;background:var(--atlas-subpanel);border:1px solid var(--atlas-line);border-radius:8px;padding:.55rem;text-align:center;min-width:0}.atlas-pace-case>b{font-size:.9rem}.atlas-pace-case>strong{font-size:.86rem;line-height:1.4}.atlas-matrix{table-layout:fixed;line-height:1.4}.atlas-matrix th{font-weight:650;background:var(--atlas-subpanel);text-align:left}.atlas-matrix td{background:var(--atlas-card)}.atlas-matrix tr:nth-child(even) td{background:var(--atlas-base)}.atlas-matrix th,.atlas-matrix td{font-size:.89rem;vertical-align:top;padding:.5rem .4rem!important;overflow-wrap:anywhere}.atlas-steps{display:grid;list-style:none;padding:0;margin:0;gap:.45rem}.atlas-steps li{display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:start;gap:.65rem;padding:.65rem;background:var(--atlas-subpanel);border-radius:7px}.atlas-step-num{font-size:.9rem;color:var(--atlas-on-action);background:var(--atlas-action);border-radius:50%;width:2rem;height:2rem;display:grid;place-items:center}.atlas-steps li div{display:grid;gap:.2rem}.atlas-steps li div b{color:var(--atlas-ink)}.atlas-steps li div span{font-size:.9rem;color:var(--atlas-muted)}.atlas-annotated{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:.4rem;align-items:center}.atlas-annotated ol{margin:0;padding-left:1.4rem;display:grid;gap:.6rem;font-size:.9rem}.atlas-experience-strip>div{background:var(--atlas-subpanel);border-radius:8px;display:grid;justify-items:center;text-align:center;padding:.5rem;gap:.25rem;font-size:.85rem;min-width:0}.atlas-experience-strip svg{max-width:68px;color:var(--atlas-accent)}.atlas-experience-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}.atlas-experience-strip svg{height:56px}.atlas-sleep-time{display:flex;justify-content:space-between;font-weight:650}.atlas-sleep-band{background:var(--atlas-subpanel);color:var(--atlas-ink);border-radius:6px;padding:.75rem;text-align:center;font-weight:650}.atlas-sleep-unknown{border:2px dashed var(--atlas-control-line);color:var(--atlas-muted);text-align:center;padding:.65rem;border-radius:6px}.atlas-safety-flow{display:grid;justify-items:center;text-align:center;gap:.5rem;background:var(--atlas-warm-bg);padding:.9rem;border-radius:8px;color:var(--atlas-warm)}.atlas-safety-flow svg{max-width:75px;color:var(--atlas-warm)}.atlas-safety-flow strong{font-size:1.22rem}
+@container(max-width:18rem){.atlas-annotated,.atlas-experience-strip{grid-template-columns:minmax(0,1fr)}}
+.atlas-detail button.atlas-reflect-shortcut{background:var(--atlas-subpanel);color:var(--atlas-accent);border-color:var(--atlas-line);font-weight:650;min-height:44px}.atlas-experience-strip small{color:var(--atlas-muted);font-size:.85rem;line-height:1.4}
+@container(max-width:18rem){}
+@container(max-width:18rem){}
+.atlas-figure{min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}.atlas-figure>*{min-width:0;max-width:100%;overflow-wrap:anywhere}.atlas-figure .atlas-figure-kind,.atlas-figure h3{overflow-wrap:anywhere;word-break:normal;white-space:normal;min-width:0}.atlas-safety-flow small{font-size:.85rem;line-height:1.5}
+@container(max-width:18rem){}
+
+/* Match Home's existing frame, card relief and shared primary-action roles.
+   Keep reading surfaces opaque; decorate only raised cards so text contrast is bounded. */
+.app-shell:has(.xc-root,.lc-root) .main-frame{background:radial-gradient(ellipse at 90% 0%,#256072 0%,transparent 42%),linear-gradient(145deg,#091824,#0d2634 50%,#091620) #061725}
+:is(.xc-root,.lc-root):is(.atlas-index,.atlas-detail){border:1px solid var(--atlas-line);border-radius:19px;box-shadow:var(--atlas-depth);background:var(--atlas-base)}
+:is(.atlas-index,.atlas-detail) :is(.atlas-context,.atlas-learning-feature,.atlas-figure,.xc-panel,.lc-panel):not(.xc-group,.lc-category){border-radius:15px;background-image:var(--atlas-texture);box-shadow:var(--atlas-depth)}
+/* Preserve transparent figure wrappers and index layout, not nested card decoration. */
+
+:is(.atlas-index,.atlas-detail) :is(input:not([type=range]),textarea,select){color:var(--atlas-ink);background:#0d2937;border:1px solid var(--atlas-control-line);border-radius:11px;box-shadow:inset 0 1px 4px #00131d66;-webkit-text-fill-color:var(--atlas-ink)}
+:is(.atlas-index,.atlas-detail) :is(input,textarea)::placeholder{color:#a8c4ce;-webkit-text-fill-color:#a8c4ce;opacity:1}
+:is(.atlas-index,.atlas-detail) select option{color:var(--atlas-ink);background:#153443}
+:is(.atlas-index,.atlas-detail) :is(button,.lc-back){border-radius:11px;box-shadow:inset 0 1px 0 #ffffff1a,0 2px 5px #0003}
+:is(.atlas-index,.atlas-detail) button:not(.atlas-row,.atlas-source-link,.atlas-local-back,.lc-related-back,[aria-pressed=true],.atlas-primary):hover{border-color:var(--atlas-accent)}
+:is(.atlas-index,.atlas-detail) button:active{box-shadow:inset 0 2px 4px #00131d66}
+:is(.atlas-index,.atlas-detail) button:disabled{opacity:1;background:#204657;color:#d7e9ee;-webkit-text-fill-color:#d7e9ee;border-color:#789ba8;cursor:not-allowed}
+:is(.atlas-index,.atlas-detail) :is(button,a,input,textarea,select,summary):focus-visible{outline:3px solid var(--rl-button-focus,#a4faf1);outline-offset:2px}
+
+:is(.atlas-index,.atlas-detail) :is(.atlas-utility button,.atlas-context button,.atlas-source-link,.atlas-local-back,.lc-related-back){box-shadow:none}
+/* Icon tiles use muted navy/teal/purple/amber pairs. Meaning stays in text. */
+.atlas-thumb rect[fill="#e0ecf3"]{fill:#1b4155}.atlas-thumb g[stroke="#315f7d"]{stroke:#9acde7;fill:#9acde7}
+.atlas-thumb rect[fill="#e1eadb"]{fill:#21443e}.atlas-thumb g[stroke="#527a5e"]{stroke:#a9d9bb;fill:#a9d9bb}
+.atlas-thumb rect:is([fill="#e6e6f0"],[fill="#e4e4ef"]){fill:#34354f}.atlas-thumb g[stroke="#626d91"]{stroke:#c4c9f0;fill:#c4c9f0}
+.atlas-thumb rect:is([fill="#f3e9d9"],[fill="#eae7dc"]){fill:#493b2f}.atlas-thumb g:is([stroke="#936a38"],[stroke="#816a43"]){stroke:#f1cc95;fill:#f1cc95}
+.atlas-detail .atlas-annotated svg g[fill="#bd8248"]{fill:#674321;stroke:#f7d9ae}
+.atlas-detail .atlas-safety-flow{background:var(--atlas-warm-bg);color:var(--atlas-warm)}
+/* Slope geometry and study examples contain explicit presentation attributes.
+   Keep the original coordinates and data, replace only the dark-on-paper ink. */
+.atlas-detail .atlas-figure svg :is([fill="#315b53"],[fill="#17333b"],[fill="#36564f"]){fill:var(--atlas-ink)}
+.atlas-detail .atlas-figure svg [fill="#14675e"]{fill:var(--atlas-accent)}
+.atlas-detail .atlas-figure svg :is([stroke="#366e64"],[stroke="#657d6e"]){stroke:var(--atlas-accent)}
+/* Same frame as Home, with selectors matching the actual route containers. */
+#app .app-shell:has(.xc-root,.lc-root) .main-frame{min-height:100vh;background:radial-gradient(ellipse at 90% 0%,#256072 0%,transparent 42%),linear-gradient(145deg,#091824,#0d2634 50%,#091620) #061725}
+#app .app-shell:has(.xc-root,.lc-root) .main-content{background:transparent;color:#f1f9fc}
+/* Text-scaled minimums: do not let the field name collapse to a single letter.
+   Use actual flex wrapping rather than depending only on viewport width. */
+
+@container (max-width:280px){
+
+}
+/* Keep patterns on information cards, not behind measured or schematic marks. */
+:is(.atlas-index,.atlas-detail) .atlas-figure,.lc-root.atlas-detail .lc-active-figure{background-image:none}
+
+/* Reflection and navigation: preserve current dark system, distinguish reflection and navigation. */
+
+/* Override the more specific selected-state rule. */
+
+/* Enlarged headings and search controls must reflow within the available width. */
+
+/* Keep recalled choices and verified record facts distinct. */
+
+/* Make optional reflection and navigation visually secondary to the selected topic. */
+
+.atlas-back-icon{display:block;width:20px;height:20px;flex:none;pointer-events:none}
+
+.xc-root.atlas-detail .atlas-equation{font-size:1rem;font-weight:500;text-align:start;background:transparent;padding:.25rem 0;color:var(--atlas-muted)}
+.xc-root.atlas-detail :is(.atlas-figure figcaption,.xc-small){font-size:.95rem;line-height:1.55}
+
+/* Editorial images use the existing card palette and flexible text columns. */
+.atlas-row .atlas-photo-thumb{display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:var(--atlas-subpanel);min-width:0;align-self:center}
+.atlas-photo-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+
+.atlas-photo-frame{width:100%;max-height:24rem;overflow:hidden;background:var(--atlas-subpanel);border-radius:10px;display:grid;place-items:center}
+.atlas-photo-frame img{width:100%;height:100%;object-fit:contain;display:block;min-height:0;min-width:0}
+.atlas-photo-failed{visibility:hidden}
+
+.atlas-article-lead{font-size:1rem;line-height:1.6;margin:.25rem 0;overflow-wrap:anywhere}
+.atlas-integrated-section{min-width:0;overflow-wrap:anywhere;border-top:1px solid var(--atlas-line);padding:.5rem 0}
+.atlas-integrated-section summary{cursor:pointer;line-height:1.5;font-weight:600;min-height:44px;display:list-item;padding:.35rem 0;box-sizing:border-box}
+@media (max-width:800px), print{@media(max-width:360px){}}
+
+.xc-root .atlas-photo-frame img{max-height:24rem;max-width:100%}
+@container(max-width:16rem){}
+
+/* At high text scale put the article title below its two controls. */
+@container(max-width:12rem){
+
+}
+
+/* Reflow long English terms at narrow widths with large text. No clipping or font reduction. */
+@media (max-width:800px), print{@media(max-width:430px){
+
+}}@media screen and (min-width:801px){@container content-pane (min-width:0px){}}
+
+/* Visual field selection. */
+.atlas-field-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.5rem;min-width:0}
+:is(.xc-root,.lc-root) .atlas-field-card{display:grid;grid-template-columns:1fr;justify-items:start;align-content:start;gap:.45rem;min-width:0;min-height:44px;width:100%;border:1px solid var(--atlas-control-line);border-radius:10px;background:var(--atlas-card);color:var(--atlas-ink);padding:.55rem;text-align:left;white-space:normal;overflow-wrap:anywhere;font:inherit}
+:is(.xc-root,.lc-root) .atlas-field-card[aria-pressed=true]{outline:2px solid var(--atlas-action);outline-offset:-2px;font-weight:750}
+.atlas-field-card .atlas-thumb{width:100%;max-width:7rem;height:auto;display:block}.atlas-field-card:focus-visible{outline:3px solid var(--atlas-action);outline-offset:2px}
+.atlas-filter-alternative{min-width:0;max-width:100%}.atlas-filter-alternative summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.atlas-filter-alternative select{max-width:100%}.atlas-source-id{display:block;overflow-wrap:anywhere;white-space:normal}
+/* Historical light palette (f2acb737), integrated with the official theme setting. */
+html[data-app-theme="light"] :is(.xc-root,.lc-root){
+ --atlas-base:#f7f8f4;--atlas-card:#fff;--atlas-subpanel:#e8f2ec;--atlas-ink:#17333b;--atlas-muted:#4c676b;--atlas-accent:#14675e;--atlas-line:#cddcd7;--atlas-control-line:#758e83;--atlas-accent-line:#14675e;--atlas-action:#14675e;--atlas-on-action:#fff;--atlas-warm:#694018;--atlas-warm-bg:#f8ead8;--atlas-track:#d5e5dd;--atlas-texture:none;--atlas-depth:0 2px 8px #17333b14;color-scheme:light;
+}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) :is(.xc-back,.lc-back,.atlas-row,.atlas-linked-lesson,.atlas-field-card){background:var(--atlas-card);color:var(--atlas-ink);border-color:var(--atlas-control-line);-webkit-text-fill-color:var(--atlas-ink)}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) :is(.atlas-chapters button[aria-pressed=true],.atlas-field-card[aria-pressed=true]){color:var(--atlas-accent);-webkit-text-fill-color:var(--atlas-accent)}
+/* explicit light-mode states, not a global colour inversion. */
+html[data-app-theme="light"] :is(.xc-root,.lc-root){
+ --atlas-control-line:#617f73;--atlas-focus:#14675e;--atlas-selected-bg:#dceee4;--atlas-selected-ink:#17333b;--atlas-disabled-bg:#e6eae6;--atlas-disabled-ink:#4c676b;
+ --atlas-figure-bg:#edf4f0;--atlas-figure-ink:#17333b;--atlas-figure-stroke:#35685e;
+}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) :is(.atlas-field-card,.atlas-search input,.atlas-filter select,.lc-options button,.lc-answers button,.xc-choices button){
+ background:var(--atlas-card);color:var(--atlas-ink);-webkit-text-fill-color:var(--atlas-ink);border-color:var(--atlas-control-line);
+}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) :is(.atlas-field-card,.lc-options button,.lc-answers button,.xc-choices button)[aria-pressed="true"]{
+ background:var(--atlas-selected-bg);color:var(--atlas-selected-ink);-webkit-text-fill-color:var(--atlas-selected-ink);border:2px solid var(--atlas-accent);box-shadow:inset 0 0 0 1px var(--atlas-accent);font-weight:750;
+}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) :is(button,input,select,textarea,summary,a):focus-visible{outline:3px solid var(--atlas-focus);outline-offset:2px}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) button:disabled{background:var(--atlas-disabled-bg);color:var(--atlas-disabled-ink);-webkit-text-fill-color:var(--atlas-disabled-ink);border-color:var(--atlas-control-line);opacity:1;cursor:not-allowed}
+
+/* Thumbnail illustrations are navigation cues; retain the original light palette, with explicit contrast. */
+html[data-app-theme="light"] :is(.xc-root,.lc-root) .atlas-thumb rect[fill="#e0ecf3"]{fill:#e0ecf3}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) .atlas-thumb g[stroke="#315f7d"]{stroke:#315f7d;fill:#315f7d}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) .atlas-thumb rect[fill="#e1eadb"]{fill:#e1eadb}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) .atlas-thumb g[stroke="#527a5e"]{stroke:#42674d;fill:#42674d}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) .atlas-thumb rect:is([fill="#e6e6f0"],[fill="#e4e4ef"]){fill:#e6e6f0}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) .atlas-thumb g[stroke="#626d91"]{stroke:#505e83;fill:#505e83}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) .atlas-thumb rect:is([fill="#f3e9d9"],[fill="#eae7dc"]){fill:#f3e9d9}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) .atlas-thumb g:is([stroke="#936a38"],[stroke="#816a43"]){stroke:#765127;fill:#765127}
+/* Do not change the underlying coordinates or measurements of scientific SVGs. */
+html[data-app-theme="light"] :is(.xc-root,.lc-root) :is(.atlas-figure,.lc-worked-svg) svg text[fill="#dceff4"]{fill:var(--atlas-figure-ink)}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) :is(.atlas-figure,.lc-worked-svg) svg [stroke="#b2cdd6"]{stroke:var(--atlas-figure-stroke)}
+/* Narrow light-theme layout. */
+html[data-app-theme="light"] :is(.xc-root,.lc-root) :is(input,textarea)::placeholder{color:#536e70;-webkit-text-fill-color:#536e70;opacity:1}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) :is(.atlas-filter-alternative,.atlas-integrated-section,.xc-boundary,.xc-sources)>summary{color:var(--atlas-ink);-webkit-text-fill-color:var(--atlas-ink);text-decoration:none}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) :is(.atlas-filter-alternative,.atlas-integrated-section,.xc-boundary,.xc-sources)>summary::marker{color:var(--atlas-accent)}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) .rl-screen-help summary{background:var(--atlas-card);color:var(--atlas-ink);-webkit-text-fill-color:var(--atlas-ink);border-color:var(--atlas-control-line)}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) .rl-screen-help p{background:var(--atlas-subpanel);color:var(--atlas-ink);border-color:var(--atlas-control-line)}
+/* Shorter index: retain all field filters but avoid a decorative icon for All fields. */
+:is(.xc-root,.lc-root) .atlas-field-card{position:relative;grid-template-columns:minmax(0,1fr);padding:.55rem .65rem;min-height:44px}
+:is(.xc-root,.lc-root) .atlas-field-card .atlas-thumb{max-width:4.5rem}
+:is(.xc-root,.lc-root) .atlas-field-card[aria-pressed=true]::after{content:"✓";font-weight:800;position:absolute;top:.35rem;right:.4rem;line-height:1}
+:is(.xc-root,.lc-root) .atlas-field-card[aria-pressed=true]>span{padding-inline-end:.8rem}
+:is(.xc-root,.lc-root) .atlas-field-card:is([data-xc-field=""],[data-lc-field=""]){grid-column:1/-1;min-height:44px;align-content:center}
+:is(.xc-root,.lc-root) .atlas-field-card:is([data-xc-field=""],[data-lc-field=""]) .atlas-thumb{display:none}
+/* The unified help contract uses important declarations; override its local tokens. */
+html[data-app-theme="light"] :is(.xc-root,.lc-root){--rl-help-bg:#fff;--rl-help-ink:#17333b;--rl-help-border:#617f73;--rl-help-active-bg:#dceee4;--rl-help-active-border:#14675e}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) .rl-screen-help>summary:focus-visible{outline-color:#14675e!important}
+html[data-app-theme="light"] :is(.xc-root,.lc-root) .rl-screen-help>p{background:#e8f2ec!important;color:#17333b!important;border-color:#617f73!important;box-shadow:0 8px 20px #17333b25!important}
+
+/* one visible field chooser; retain the existing change-event bridge. */
+:is(.xc-root,.lc-root) .atlas-filter-summary>[hidden]{display:none!important}
+:is(.xc-root,.lc-root) .atlas-filter-summary{justify-content:flex-end;min-height:0;margin:0}
+:is(.xc-root,.lc-root) .atlas-field-card{grid-template-columns:2.7rem minmax(0,1fr);align-items:center;gap:.45rem;min-height:3.15rem;padding:.45rem .6rem}
+:is(.xc-root,.lc-root) .atlas-field-card .atlas-thumb{max-width:2.7rem;width:100%;grid-column:auto;margin:0}
+:is(.xc-root,.lc-root) .atlas-field-card:is([data-xc-field=""],[data-lc-field=""]){grid-template-columns:minmax(0,1fr);min-height:44px}
+:is(.xc-root,.lc-root) .atlas-field-card>span{overflow-wrap:anywhere;min-width:0}
+:is(.xc-root,.lc-root) .atlas-field-card[aria-pressed=true]::after{top:.25rem;right:.3rem}
+@container (max-width:12rem){
+ :is(.xc-root,.lc-root) .atlas-field-card{grid-template-columns:2rem minmax(0,1fr);min-height:44px}
+ :is(.xc-root,.lc-root) .atlas-field-card .atlas-thumb{max-width:2rem}
+}
+
+/* Abstract topics: avoid repeating an unrelated track photo beside every title. */
+:is(.xc-root,.lc-root) button.atlas-row.atlas-row-text-first{grid-template-columns:minmax(0,1fr) 14px;gap:.6rem;min-height:44px;padding:.65rem .35rem}
+
+/* Shared tokens take precedence when the real saved theme is active. */
+:root[data-app-theme="light"] :is(.xc-root,.lc-root){
+ --atlas-base:var(--rl-theme-canvas);
+ --atlas-card:var(--rl-theme-surface);
+ --atlas-subpanel:var(--rl-theme-subsurface);
+ --atlas-ink:var(--rl-theme-text);
+ --atlas-muted:var(--rl-theme-muted);
+ --atlas-accent:var(--rl-theme-action);
+ --atlas-line:var(--rl-theme-divider);
+ --atlas-control-line:var(--rl-theme-control-border);
+ --atlas-accent-line:var(--rl-theme-selected-border);
+ --atlas-action:var(--rl-theme-action);
+ --atlas-on-action:var(--rl-theme-on-action);
+ --atlas-warm:var(--rl-theme-warning-text);
+ --atlas-warm-bg:var(--rl-theme-warning);
+ --atlas-focus:var(--rl-theme-focus);
+ --atlas-selected-bg:var(--rl-theme-selected);
+ --atlas-selected-ink:var(--rl-theme-selected-text);
+ --atlas-disabled-bg:var(--rl-theme-disabled);
+ --atlas-disabled-ink:var(--rl-theme-disabled-text);
+ --atlas-figure-bg:var(--rl-theme-figure);
+ --atlas-figure-ink:var(--rl-theme-figure-text);
+ --atlas-figure-stroke:var(--rl-theme-figure-stroke);
+}
+
+/* official theme, scoped to inquiry/learning and their dialogs. */
+:root[data-app-theme="light"] :is(.xc-root,.lc-root){--atlas-track:#d5e5dd;--atlas-depth:var(--rl-theme-shadow);--atlas-texture:none;--rl-help-bg:var(--rl-theme-surface);--rl-help-ink:var(--rl-theme-text);--rl-help-border:var(--rl-theme-control-border);--rl-help-active-bg:var(--rl-theme-selected);--rl-help-active-border:var(--rl-theme-selected-border)}
+:root[data-app-theme="light"] #app .app-shell:has(:is(.xc-root,.lc-root,.inquiry-page)) :is(.main-frame,.main-content){background:var(--rl-theme-canvas);color:var(--rl-theme-text)}
+:root[data-app-theme="light"] :is(.xc-root,.lc-root) :is(input:not([type=range]),textarea,select,option){background:var(--atlas-card);color:var(--atlas-ink);-webkit-text-fill-color:var(--atlas-ink);border-color:var(--atlas-control-line);box-shadow:none;color-scheme:light}
+
+:root[data-app-theme="light"] :is(.xc-root,.lc-root) :is(.xc-emphasis,.xc-triptych svg,.xc-icon,.xc-slope-result b){color:var(--atlas-accent)}
+
+:root[data-app-theme="light"] :is(.xc-root,.lc-root) .atlas-figure{background:var(--atlas-figure-bg);color:var(--atlas-figure-ink)}
+:root[data-app-theme="light"] :is(.xc-root,.lc-root) :is(.atlas-primary,.atlas-search button){background:var(--atlas-action);color:var(--atlas-on-action);-webkit-text-fill-color:var(--atlas-on-action);border-color:var(--atlas-accent)}
+:root[data-app-theme="light"] :is(.inquiry-dialog,.inquiry-return){background:var(--rl-theme-surface);color:var(--rl-theme-text);border-color:var(--rl-theme-control-border);color-scheme:light}
+:root[data-app-theme="light"] .inquiry-dialog::backdrop{background:#17333b80}
+:root[data-app-theme="light"] .inquiry-dialog :is(article,button,input,textarea,select,option){background:var(--rl-theme-surface);color:var(--rl-theme-text);-webkit-text-fill-color:var(--rl-theme-text);border-color:var(--rl-theme-control-border);color-scheme:light}
+:root[data-app-theme="light"] .inquiry-dialog button[aria-pressed=true]{background:var(--rl-theme-selected);color:var(--rl-theme-selected-text);border:2px solid var(--rl-theme-selected-border)}
+:root[data-app-theme="light"] .inquiry-dialog [data-confirm]{background:var(--rl-theme-action);color:var(--rl-theme-on-action);-webkit-text-fill-color:var(--rl-theme-on-action)}
+:root[data-app-theme="light"] .inquiry-dialog button:disabled{background:var(--rl-theme-disabled);color:var(--rl-theme-disabled-text);-webkit-text-fill-color:var(--rl-theme-disabled-text);opacity:1;cursor:not-allowed}
+:root[data-app-theme="light"] :is(.inquiry-dialog,.inquiry-return) :focus-visible,:root[data-app-theme="light"] .inquiry-return:focus-visible{outline:3px solid var(--rl-theme-focus);outline-offset:2px}
+:root[data-app-theme="light"] .xc-root .environment-photo-examples summary{color:var(--atlas-ink);-webkit-text-fill-color:var(--atlas-ink);border-color:var(--atlas-control-line)}
+:root[data-app-theme="light"] .xc-root .environment-photo-examples :is(p,figcaption){color:var(--atlas-muted)}
+/* Existing dark dialog controls also require a perceivable boundary. */
+:root:not([data-app-theme="light"]) .inquiry-dialog :is(button,input,textarea,select){border-color:var(--rl-theme-control-border,#789ba8)}
+
+/* inquiry location schematics, not the result reference palette. */
+
+/* slope editorial cards, shared theme tokens. */
+
+.xc-root .xc-hill-share{font-variant-numeric:tabular-nums;font-weight:700;color:var(--atlas-accent)}
+
+.xc-root .xc-hill-question{color:var(--atlas-muted);font-size:.9rem}
+
+@media (max-width:800px), print{@media(max-width:360px){}}
+
+/* article-specific hero and independent study interaction. Cropping is display-only. */
+
+@media (max-width:800px), print{@media(max-width:600px){
+
+}}@media screen and (min-width:801px){@container content-pane (min-width:0px){}}
+/* At very narrow content widths, retain the vertical layout even with enlarged text. */
+@container(max-width:16rem){
+
+}
+
+/* two local chapters, shared reflection and record context. */
+
+@container(max-width:30rem){ }
+@container(max-width:18rem){}
+
+/* one discrete horizontal axis; no five-button row. */
+
+.xc-root .xc-hill-directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:.78rem;color:var(--atlas-muted);gap:.15rem;text-align:center;overflow-wrap:anywhere}
+.xc-root .xc-hill-directions span:first-child{text-align:left}.xc-root .xc-hill-directions span:last-child{text-align:right}
+
+@container(max-width:18rem){}
+
+@container(max-width:18rem){}
+@container(max-width:18rem){.xc-root .xc-hill-directions{display:none}}
+
+/* region locator is independent of study values and is not a control. */
+
+@media (max-width:800px), print{@media(max-width:360px){}}
+
+/* quiet article chrome, one title and one content surface.
+   Scoped to the representative article; do not alter other topics. */
+
+@container(max-width:19rem){
+
+}
+
+/* noninteractive slope diagrams, linked to the existing discrete axis. */
+
+@container(max-width:18rem){}
+
+/* Surface practice: lightweight list, no extra card nesting. */
+
+@container(max-width:18rem){}
+
+/* one compact, independent footing example. */
+
+@container(max-width:18rem){}
+
+/* consistent visual slot, no detached duplicate gallery. */
+
+@container(max-width:18rem){}
+
+/* weather editorial cards, consistent with slope/surface layout. */
+
+.xc-weather-record{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:var(--atlas-soft,transparent);border-bottom:1px solid var(--atlas-line,currentColor);border-radius:10px}
+.xc-weather-record strong{font-size:1.6em;font-variant-numeric:tabular-nums;white-space:nowrap}.xc-weather-record small{font-size:.55em}
+
+.xc-weather-heat svg{width:100%;height:auto;max-height:48px}
+.xc-weather-kit{font-size:.95em}.xc-weather-heat{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;border-radius:12px;border:1px solid var(--atlas-line,rgba(128,128,128,.35));min-width:0}.xc-weather-heat>div{display:grid;justify-items:center;text-align:center;flex:1;min-width:0;overflow-wrap:anywhere}.xc-weather-heat>span{color:var(--atlas-accent,currentColor);font-size:1.5em}
+@media (max-width:800px), print{@media(max-width:380px){.xc-weather-heat{flex-wrap:wrap}}}
+
+/* localized, non-clinical temperature illustration. */
+
+@container(max-width:18rem){}
+
+/* safety actions and concise thermoregulation diagrams */
+
+@container(max-width:18rem){}
+
+/* concise equipment illustrations and contextual photograph. */
+
+@container(max-width:18rem){}
+
+/* intrinsic photo ratios and unobtrusive missing-image fallback. */
+
+/* qualitative weather comparisons, no numerical risk estimate. */
+
+@container(max-width:18rem){}
+
+/* distinct factor symbols, not a risk scale; direct official resource. */
+
+@container(max-width:18rem){}
+
+/* Record articles: visual grouping by information type, not a fixed number of fields. */
+
+@media (max-width:800px), print{@media(max-width:350px){}}
+@media (max-width:800px), print{@media(max-width:22rem){}}@media screen and (min-width:801px){@container content-pane (max-width:22rem){}}
+
+/* Keep short labels intact; adapt columns to available space and text scale. */
+
+@container(max-width:19.5rem){}
+@container(max-width:17rem){}
+
+@container(max-width:13rem){
+
+}
+@container(max-width:13rem){
+
+}
+
+@container(max-width:13rem){}
+
+/* Body knowledge articles: responsive scene controls and readable numerical comparison. */
+.ba-ref{padding:.8em 0}.ba-ref div{display:flex;justify-content:space-between;gap:.6em;flex-wrap:wrap}.ba-ref b{white-space:nowrap}.ba-ref i{display:block;background:#7897ac;height:10px;border-radius:4px;margin:.4em 0 .8em}.ba-ref i.ba-value{background:#398674}@media (max-width:800px), print{@media(max-width:360px){}}
+
+@media (max-width:800px), print{@media(max-width:340px){}}@media (max-width:800px), print{@media(max-width:600px){}}@media screen and (min-width:801px){@container content-pane (min-width:0px){}}@media (max-width:800px), print{@media(max-width:22em){}}@media screen and (min-width:801px){@container content-pane (max-width:22em){}}
+
+/* Reflection choices: full-width rows avoid splitting short phrases in cramped columns. */
+
+/* Body articles: preserve phrases and data labels at narrow effective text widths. */
+
+@container(max-width:15rem){
+
+}
+
+/* Region source names must remain readable at enlarged text sizes. */
+
+/* dedicated article content only. */
+.rr-content{min-width:0}.rr-content h2,.rr-content h3,.rr-content h4,.rr-content p{margin:0;overflow-wrap:anywhere;line-height:1.55}.rr-content h2,.rr-content h3,.rr-content h4{text-wrap:balance}.rr-content button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-3px;font-weight:700}.rr-content .rr-week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.5rem}.rr-content .rr-week>div{display:grid;padding:.4rem;border:1px solid currentColor;border-radius:.5rem;text-align:center}.rr-content .rr-week-selected{outline:2px solid currentColor;outline-offset:-3px}.rr-content .rr-timeline-scroll{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding-block:.15em .35em}.rr-content .rr-timeline{box-sizing:border-box;width:100%;min-width:15em;max-width:900px;margin-inline:auto;padding-inline:1em}.rr-content .rr-big{font-size:1.55rem;font-weight:700}
+
+/* equal-size ordered selections, no orphaned last tile.
+   Preserve readability by moving the entire group to one column when narrow. */
+
+@container rr-layout (min-width:12em){
+
+}
+@container rr-layout (min-width:19em){
+ 
+}
+/* Containment must not shrink the article's intrinsic width. */
+.rr-content{width:100%;max-width:100%;justify-self:stretch}
+
+/* scoped information hierarchy, uniform photo frame, readable grouped time values. */
+
+.rr-content .rr-week{grid-template-columns:minmax(0,1fr);gap:.25rem}
+.rr-content .rr-week>div{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.35rem .6rem;min-width:0}
+.rr-content .rr-week span{white-space:nowrap}
+@container rr-layout (min-width:18em){.rr-content .rr-week{grid-template-columns:repeat(7,minmax(0,1fr));gap:.15rem}.rr-content .rr-week>div{display:grid;gap:.15rem;justify-content:stretch;padding:.25rem .05rem}}
+@container rr-layout (max-width:17.999em){}
+.rr-content h2,.rr-content h3,.rr-content h4,.rr-content p{overflow-wrap:break-word;word-break:normal;line-break:strict}
+.rr-content p{text-wrap:pretty}
+
+/* One integrated week, no duplicated card row. Keep time values together at large text sizes. */
+.rr-content .rr-week>div{display:grid;grid-template-columns:minmax(0,1fr) 1.6em minmax(0,1fr);text-align:center;gap:.3rem;align-items:center;min-height:44px}
+
+.rr-content .rr-week-selected{background:color-mix(in srgb,#198779 15%,transparent)}
+@container rr-layout (min-width:18em){.rr-content .rr-week>div{grid-template-columns:minmax(0,1fr);gap:.2rem;min-height:5.5rem}}
+@container rr-layout (max-width:18em){}
+
+/* read-only facts keep a consistent label/value layout; stack the whole set at narrow effective widths. */
+
+@container rr-layout (max-width:15em){}
+
+/* keep time values and short calendar labels together; balanced links. */
+
+.rr-content .rr-duration{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums}
+@container rr-layout (max-width:17.999em){.rr-content .rr-week>div{grid-template-columns:1.25em 1.6em minmax(2em,1fr);gap:.2em;padding:.3em .25em}.rr-content .rr-week span{white-space:nowrap;word-break:keep-all}}
+@container rr-layout (max-width:7em){.rr-content .rr-week>div{grid-template-columns:minmax(0,1fr);gap:.1em}}
+
+/* complete rows for explanatory legends, too. */
+
+@container rr-layout (min-width:16em){}
+@container rr-layout (min-width:18em){}
+
+/* new ten articles only; expanded record and optional reflection.
+   Keep shared articles untouched. Stack label/value groups at narrow effective text widths. */
+
+.xc-root:has([data-rr-article]) :is(.xc-hill-optional,.xc-hill-record-expanded,.rl-screen-help) :is(h3,h4,summary,button,dt,dd,a,label){text-wrap:balance;word-break:normal;overflow-wrap:break-word;line-break:strict}
+
+@container rr-expanded (max-width:22em){
+
+}
+
+/* explicit optional question, no automatic save. */
+.rr-content .rr-question-draft{display:grid;gap:.5rem;min-width:0;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:12px;padding:.8rem}.rr-content .rr-question-draft button{width:100%;min-width:0;min-height:44px;white-space:normal;text-wrap:balance;overflow-wrap:break-word}
+
+/* Topic index: shared thumbnail geometry, independent of the original media aspect ratio. */
+
+@container (max-width:20rem){
+
+}
+
+@container (max-width:20rem){
+
+}
+
+/* Run choice: equal padding, grouped information, no fragmented values. */
+.inquiry-dialog [data-run-index]{display:grid;gap:.35rem;text-align:start;align-content:center;padding:.65rem .8rem;border-width:2px;overflow-wrap:normal;word-break:normal}
+.inquiry-run-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:.7rem;row-gap:.2rem;min-width:0}
+.inquiry-run-row>span{max-width:100%;white-space:normal;overflow-wrap:normal;word-break:normal;text-wrap:pretty}
+.inquiry-run-row:nth-child(2)>span:first-child{white-space:nowrap}
+:root:not([data-app-theme="light"]) .inquiry-dialog [data-run-index][aria-pressed=true]{background:#1c555b;border-color:#9ce0da;color:#f3f9fa}
+
+.inquiry-run-value{white-space:nowrap}
+/* Preserve intrinsic row height in scrollable dialogs, including enlarged text. */
+.inquiry-dialog-body{grid-auto-rows:max-content}
+.inquiry-dialog-body>button{height:auto;max-height:none;min-height:44px;box-sizing:border-box}
+.inquiry-dialog [data-run-index]{grid-auto-rows:max-content;align-content:start}
+
+/* Shared document-lifetime relation marks. */
+
+.relation-mark{display:inline-block;box-sizing:border-box;width:12px;height:12px;flex:0 0 12px;border-radius:50%;background:#8DD8C9;border:2.5px solid #31978A;vertical-align:middle;pointer-events:none}
+.relation-mark-small{width:10px;height:10px;flex-basis:10px;border-width:2px}
+.relation-mark[data-relation-state="none"]{visibility:hidden}
+
+.relation-legend{display:flex;align-items:center;gap:8px;margin:.3rem 0 .1rem;color:var(--atlas-ink);font-size:.85rem;line-height:1.45;overflow-wrap:normal;word-break:normal}
+
+.relation-nav-icon{position:relative}
+.relation-nav-icon>.relation-mark{position:absolute;top:-3px;right:-4px}
+@container (max-width:20rem){}
+
+.relation-mark[data-relation-state="reviewed"]{background:none;border:0;color:#31978A;position:relative;line-height:1;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;outline:1px solid #31978A;outline-offset:-1px}
+.relation-mark[data-relation-state="reviewed"]:has(svg){outline:none}.relation-mark svg{width:100%;height:100%;display:block;flex:none}
+.relation-legend{display:grid;gap:.35rem;align-items:start}.relation-legend p{margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.relation-legend button{justify-self:start;min-height:44px;white-space:normal}.relation-legend button[aria-pressed="true"]{border:2px solid #31978A}
+
+/* Preserve word boundaries on narrow English category cards and reserve both status positions. */
+
+@container (max-width:25rem){}
+
+/* Optional inquiry interests: shared visual grammar; no new persistent record fields. */
+
+@media(max-width:480px){}
+
+/* Both themes use the current atlas text and panel tokens, including the older relation controls. */
+
+.xc-root .relation-legend button{color:var(--atlas-ink);background:var(--atlas-card);border-color:var(--atlas-control-line);}
+
+.xc-root .relation-legend button[aria-pressed=true]{color:var(--atlas-ink);background:var(--atlas-subpanel);border-color:#31978A;}
+
+/* Reading layout: controls use the available inline size independently of their selection marker. */
+
+@container (min-width:46rem){}
+@container (max-width:14rem){}
+@container (max-width:18rem){}
+@container (max-width:16rem){}
+
+/* Related and selected marks have a reserved row, not competing with the title. */
+
+/* Article reading rhythm: scoped to record articles; no global spacing changes. */
+
+@container(max-width:17rem){}
+
+/* Article heading hierarchy: semantic sections retain their existing heading levels. */
+
+/* Editorial section marker, outside the text flow and only at main section boundaries. */
+
+/* Body article reading hierarchy and grouped illustrations. */
+
+@container ba-reading (max-width:17em){}
+@container ba-reading (max-width:12em){}
+/* Soreness article only: knowledge, figure, observation and safety remain distinct. */
+
+@container rr-layout (max-width:12em){}
+
+/* sole anatomy order, primary note action, subordinate related reading. */
+
+@container ba-reading (min-width:12em){}
+
+/* Environmental articles: article hierarchy, grouped explanations and illustrative comparisons. */
+
+@container environment-reading (max-width:17em){}
+@container environment-reading (max-width:12em){}
+/* Equal, stable choice cells; let labels use the whole width instead of competing with the marker. */
+
+@container environment-reading (max-width:12em){}
+/* Keep the back action recognizable without an isolated wrapped label; accessible name stays on the button. */
+
+/* Editorial reading: daily life and recovery articles. */
+
+.rr-content .rr-week-figure{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;margin:0;background:var(--atlas-subpanel);padding:.8rem;border-radius:12px;min-width:0}
+.rr-content .rr-week-figure figcaption{font-size:.9375rem;color:var(--atlas-muted);line-height:1.6}
+
+.rr-content .rr-sleep-bed{background:#8b9daa}.rr-content .rr-sleep-sleep{background:#378b83}.rr-content .rr-sleep-awake{background:repeating-linear-gradient(135deg,#b78a53 0 4px,#f1d5ad 4px 7px)}
+
+.rr-content .rr-week.rr-week-compact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem}
+.rr-content .rr-week.rr-week-compact>div{display:grid;grid-template-columns:minmax(0,1fr);min-height:4.5rem;padding:.35rem .08rem;gap:.25rem;justify-items:center;align-content:center;border-color:var(--atlas-line)}
+.rr-content .rr-week.rr-week-compact span{white-space:normal;overflow-wrap:break-word;font-size:.9375rem}
+
+@container rr-layout (min-width:23rem){.rr-content .rr-week.rr-week-compact{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@container rr-layout (max-width:14rem){.rr-content .rr-week.rr-week-compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container rr-layout (min-width:15rem){}
+
+/* Center the final three days without changing card widths. */
+@container rr-layout (min-width:14.01rem) and (max-width:22.99rem){.rr-content .rr-week.rr-week-compact{grid-template-columns:repeat(8,minmax(0,1fr))}.rr-content .rr-week.rr-week-compact>div{grid-column:span 2}.rr-content .rr-week.rr-week-compact>div:nth-child(5){grid-column:2/span 2}}
+
+/* Editorial reading layout for action, safety, and personal meaning. */
+
+@container experience-reading (max-width:13rem){}
+
+@container rr-layout (min-width:17rem){}
+@container rr-layout (max-width:12rem){}
+
+/* Keep interest/category labels inside their own controls at narrow widths and enlarged text. */
+
+@container (max-width:12rem){
+ 
+}
+
+/* Body-region article maps: numbers pair names and representative points, independent of colour. */
+
+/* beginner-facing findings, optional note composition. No risk-ranking colours. */
+
+.xc-root .xc-hill-meaning-item{display:grid;gap:8px;min-width:0;padding-block:14px;border-top:1px solid var(--atlas-border, currentColor)}
+.xc-root .xc-hill-meaning-item h4{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:1.125rem}
+.xc-root .xc-hill-meaning-item h4 span{font-weight:400;font-size:1rem}
+.xc-root .xc-hill-meaning-value{display:grid;gap:2px}
+.xc-root .xc-hill-meaning-value span{font-weight:650;font-variant-numeric:tabular-nums}
+
+/* separate anatomy, research finding and observation; retain existing shared palette. */
+
+/* Map and list share the numbering; one selection field, no duplicate clear button. */
+
+/* Full-width numbered picker, override former two-column map legend. */
+
+/* preserve theme tokens; distinguish knowledge/action without duplicate cards. */
+.env-duo{display:grid;gap:.85rem;margin-block:1rem}.env-duo>div{border-inline-start:3px solid var(--atlas-accent);padding-inline-start:.8rem;min-width:0}.env-duo h4{margin:0 0 .35rem}.env-duo p{margin:.25rem 0}
+
+/* Recovery knowledge: temporal sequence, not a weekly plan. */
+
+/* Inquiry examples are illustrative, not data from a selected run. */
+
+/* The graph is confined to its adopted series, with textual values alongside it. */
+
+/* Catalog shares the top-level page frame; articles retain their existing shell. */
+
+.inquiry-dialog .inquiry-note-card{display:grid;gap:.45rem;min-width:0}
+.inquiry-dialog .inquiry-note-card>p{margin:0;line-height:1.5;overflow-wrap:break-word;word-break:normal}
+.inquiry-dialog .inquiry-note-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.35rem;min-width:0}
+.inquiry-dialog .inquiry-note-actions button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:break-word;text-align:center;line-height:1.4}
+.inquiry-dialog .inquiry-note-actions [data-note-select]{grid-column:1/-1;background:var(--rl-theme-selected,#214957);color:var(--rl-theme-selected-text,#edf6fa);border-color:var(--rl-theme-selected-border,#9ce0da)}
+.inquiry-dialog .inquiry-note-actions [data-note-delete]{color:var(--rl-theme-danger,#f3bdba);border-color:var(--rl-theme-control-border,#789ba8)}
+@media(max-width:350px){.inquiry-dialog .inquiry-note-actions{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep reading, comparison and writing visually distinct in both themes. */
+.lc-root.atlas-detail .lc-article :is(h2,h3,h4){text-wrap:balance;line-break:strict;overflow-wrap:break-word;hyphens:auto}
+:is(.xc-root,.lc-root).atlas-detail :is(.xc-article,.lc-article) p{line-break:strict;text-wrap:pretty;max-inline-size:43em}
+
+/* Explore index: record actions and coherent discovery/filter region. */
+
+@container (max-width:16rem){}
+@container (max-width:25rem){}
